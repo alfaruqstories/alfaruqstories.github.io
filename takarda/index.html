@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Takarda — Write freely. Let an editor read, never rewrite.</title>
+<meta name="description" content="Takarda (Hausa for paper) is a quiet writing app for Mac and iPhone with a built-in local AI editor that leaves anchored margin notes using Claude Code or Codex — without ever touching your words." />
+<link rel="canonical" href="https://alfaruqstories.github.io/takarda/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23ffffff' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Faruq" />
+<meta property="og:title" content="Takarda — Write freely. Let an editor read, never rewrite." />
+<meta property="og:description" content="A quiet Mac and iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose." />
+<meta property="og:url" content="https://alfaruqstories.github.io/takarda/" />
+<meta property="og:image" content="https://alfaruqstories.github.io/takarda/assets/og-takarda.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Takarda — Write freely. Let an editor read, never rewrite." />
+<meta name="twitter:description" content="A quiet Mac and iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose." />
+<meta name="twitter:image" content="https://alfaruqstories.github.io/takarda/assets/og-takarda.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ground: #ffffff;
+    --surface: #f6f4ef;
+    --ink: #111111;
+    --ink-soft: rgba(17, 17, 17, 0.66);
+    --ink-faint: rgba(17, 17, 17, 0.44);
+    --line: rgba(17, 17, 17, 0.13);
+    --line-strong: rgba(17, 17, 17, 0.24);
+    --sage: #2e7d53;
+    --sage-bg: rgba(46, 125, 83, 0.12);
+    --amber: #b37317;
+    --amber-bg: rgba(217, 154, 43, 0.18);
+    --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --max-w: 1120px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.62;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: inherit; }
+
+  /* ---------- top nav ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar__inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .crumb {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.84rem;
+  }
+  .crumb a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.15s ease;
+  }
+  .crumb a:hover { color: var(--ink); }
+  .crumb__sep { color: var(--ink-faint); }
+  .crumb__cur { font-weight: 600; color: var(--ink); }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    font-size: 0.82rem;
+  }
+  .topnav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.15s ease;
+  }
+  .topnav a:hover { color: var(--ink); }
+  .topnav a.topnav__cta {
+    color: var(--ink);
+    font-weight: 600;
+    padding: 0.38rem 0.85rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+  }
+  .topnav a.topnav__cta:hover {
+    background: var(--ink);
+    color: #ffffff;
+    border-color: var(--ink);
+  }
+
+  /* ---------- container ---------- */
+  .wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: 3rem 0 2.1rem;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 0.95rem;
+  }
+  .hero__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.55rem, 5.4vw, 4.4rem);
+    line-height: 1.01;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.15rem;
+    max-width: 21ch;
+  }
+  .hero__title em {
+    font-style: italic;
+    font-weight: 500;
+  }
+  .hero__lead {
+    font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin: 0 0 2rem;
+    line-height: 1.65;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.78rem 1.35rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-link {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 0.15rem;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-link:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ---------- marketing showcase ---------- */
+  .stage {
+    padding: 0.5rem 0 4.5rem;
+  }
+  .stage__frame {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #141416;
+    box-shadow: 0 24px 70px rgba(17, 17, 17, 0.16), 0 4px 16px rgba(17, 17, 17, 0.08);
+    aspect-ratio: 16 / 9;
+    cursor: zoom-in;
+  }
+  .stage__frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.22s ease;
+  }
+  .stage__controls {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 0.3rem;
+    padding: 0.28rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  .tabs button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] {
+    background: var(--ink);
+    color: #ffffff;
+  }
+  .stage__caption {
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+    margin: 0;
+  }
+  .stage__caption a {
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- principles strip ---------- */
+  .section {
+    padding: 4.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .section__kicker {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 0.8rem;
+  }
+  .section__heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    margin: 0 0 2.5rem;
+    max-width: 24ch;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+  .pillar {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .pillar__num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    margin: 0 0 0.7rem;
+  }
+  .pillar h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.55rem;
+    letter-spacing: -0.01em;
+  }
+  .pillar p {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  /* ---------- editorial craft split ---------- */
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+  .notes-list {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .note-item {
+    padding-left: 1.1rem;
+    border-left: 2px solid var(--line-strong);
+  }
+  .note-item--sage { border-left-color: var(--sage); }
+  .note-item--amber { border-left-color: var(--amber); }
+  .note-item h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 0 0 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .note-item p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .swatch {
+    display: inline-block;
+    padding: 0.08rem 0.42rem;
+    border-radius: 4px;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .swatch--sage { background: var(--sage-bg); color: var(--sage); }
+  .swatch--amber { background: var(--amber-bg); color: var(--amber); }
+
+  .shot-pair {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .shot-figure {
+    margin: 0;
+  }
+  .shot-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    box-shadow: 0 14px 40px rgba(17, 17, 17, 0.07);
+    cursor: zoom-in;
+  }
+  .shot-figure figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- mobile sync section ---------- */
+  .sync-band {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 4.5rem 0;
+  }
+  .sync-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+  .steps {
+    list-style: none;
+    margin: 1.8rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.15rem;
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: baseline;
+    font-size: 0.94rem;
+    color: var(--ink-soft);
+  }
+  .steps strong { color: var(--ink); font-weight: 600; }
+  .steps__num {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+  }
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .phone-shot {
+    margin: 0;
+  }
+  .phone-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 46px rgba(17, 17, 17, 0.11);
+    cursor: zoom-in;
+  }
+  .phone-shot--offset { margin-top: 2rem; }
+  .phone-shot figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    text-align: center;
+  }
+
+  /* ---------- origin & footer ---------- */
+  .origin {
+    padding: 4.25rem 0 3.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 3rem;
+    align-items: start;
+  }
+  .origin p {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    max-width: 56ch;
+  }
+  .origin__meta {
+    display: grid;
+    gap: 0.75rem;
+    font-size: 0.84rem;
+    padding-top: 0.4rem;
+  }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .meta-row dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+  }
+  .meta-row dd {
+    margin: 0;
+    color: var(--ink);
+    text-align: right;
+  }
+  .meta-row a { text-decoration: underline; text-underline-offset: 3px; }
+
+  .foot {
+    border-top: 1px solid var(--line);
+    padding: 1.75rem 0 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+  }
+  .foot a { text-decoration: none; color: var(--ink-soft); }
+  .foot a:hover { color: var(--ink); }
+
+  /* ---------- lightbox ---------- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(12, 12, 14, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: min(92vw, 1500px);
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  }
+  .lightbox__close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    border: 0;
+    background: none;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0.35rem 0.6rem;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .pillars { grid-template-columns: 1fr; gap: 1.75rem; }
+    .split, .sync-grid, .origin { grid-template-columns: 1fr; gap: 2.25rem; }
+    .phone-shot--offset { margin-top: 0; }
+    .hero { padding: 3rem 0 2rem; }
+  }
+  @media (max-width: 600px) {
+    .topbar__inner { padding: 0.8rem 1rem; }
+    .topnav a:not(.topnav__cta) { display: none; }
+    .wrap { padding: 0 1rem; }
+    .hero { padding: 2.25rem 0 1.5rem; }
+    .hero__title { max-width: none; font-size: 2.45rem; }
+    .stage__frame { border-radius: 12px; }
+    .tabs { width: 100%; border-radius: 14px; justify-content: flex-start; }
+    .tabs button { padding: 0.4rem 0.72rem; font-size: 0.75rem; }
+    .phones { gap: 0.85rem; }
+    .phone-shot img { border-radius: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="crumb">
+      <a href="/">← Faruq</a>
+      <span class="crumb__sep">/</span>
+      <span class="crumb__cur">Takarda</span>
+    </div>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#principles">Guarantees</a>
+      <a href="#editorial">How it reads</a>
+      <a href="#sync">Mac &amp; iPhone</a>
+      <a class="topnav__cta" href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Takarda · Hausa for paper · macOS &amp; iOS</p>
+      <h1 class="hero__title">Write freely. Let an editor read, <em>never rewrite.</em></h1>
+      <p class="hero__lead">
+        A quiet writing app for Mac and iPhone with a built-in AI editor that leaves anchored margin notes using the Claude Code or Codex already on your Mac — without ever modifying a single word you wrote.
+      </p>
+      <div class="hero__actions">
+        <a class="btn-primary" href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">Get Takarda on GitHub ↗</a>
+        <a class="btn-link" href="/posts/the-discovery-problem">Read the essay shown below</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage" aria-label="Product showcase">
+    <div class="wrap">
+      <div class="stage__frame" id="heroFrame" role="button" tabindex="0" aria-label="Open full-size screenshot">
+        <img id="heroImg" src="./assets/hero-mac-dark.webp" alt="Takarda on macOS in dark mode showing The Discovery problem essay with anchored sage and amber margin highlights and editor comments" width="2200" height="1238" />
+      </div>
+      <div class="stage__controls">
+        <div class="tabs" role="tablist" aria-label="Screenshot views">
+          <button type="button" role="tab" aria-selected="true" data-src="./assets/hero-mac-dark.webp" data-alt="Takarda on macOS in dark mode with anchored margin comments">Dark · Comments</button>
+          <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-light.webp" data-alt="Takarda on macOS in light paper mode with anchored margin comments">Light · Comments</button>
+          <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-chat.webp" data-alt="Takarda editor chat with quoted comment context and rendered markdown">Ask the editor</button>
+          <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-and-iphone.webp" data-alt="Takarda running side by side on Mac and iPhone synced on the same essay">Mac + iPhone</button>
+        </div>
+        <p class="stage__caption">
+          Shown with <a href="https://alfaruqstories.substack.com/p/the-discovery-problem" target="_blank" rel="noopener">The Discovery problem</a> · click any screenshot to zoom.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="principles">
+    <div class="wrap">
+      <p class="section__kicker">Three hard guarantees</p>
+      <h2 class="section__heading">Built so your voice stays yours, even with an AI editor in the room.</h2>
+      <div class="pillars">
+        <article class="pillar">
+          <p class="pillar__num">01</p>
+          <h3>Never touches your words</h3>
+          <p>Before and after every editorial pass, Takarda hashes your Markdown file with SHA-256 and verifies both digests match. Notes live in a companion <code>.editor.json</code> file; prose suggestions are rejected outright.</p>
+        </article>
+        <article class="pillar">
+          <p class="pillar__num">02</p>
+          <h3>Uses the agent already on your Mac</h3>
+          <p>No API keys to paste, no extra billing meter, no cloud proxy. Takarda invokes the local Claude Code or Codex CLI you already sign into, and lets you switch agents with one click.</p>
+        </article>
+        <article class="pillar">
+          <p class="pillar__num">03</p>
+          <h3>Plain Markdown, zero lock-in</h3>
+          <p>Every piece is an ordinary <code>.md</code> file in your shared iCloud Drive folder. Open your archive in Obsidian, Finder, or Git at any moment — nothing is trapped in a proprietary database.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="editorial">
+    <div class="wrap">
+      <p class="section__kicker">How the editor reads</p>
+      <h2 class="section__heading">Margin notes like a sharp human editor, not a rewrite bot.</h2>
+      <div class="split">
+        <div class="notes-list">
+          <div class="note-item note-item--sage">
+            <h3>What’s working <span class="swatch swatch--sage">Sage highlight</span></h3>
+            <p>Every round starts by naming the passages that already carry weight, anchored directly in your draft in soft sage green so you don’t accidentally cut your strongest lines.</p>
+          </div>
+          <div class="note-item note-item--amber">
+            <h3>Anchored critique <span class="swatch swatch--amber">Amber highlight</span></h3>
+            <p>Each note quotes a specific passage and tags its basis — structure, evidence, reader effect, or line — so you know immediately whether a note is a real gap or mere taste.</p>
+          </div>
+          <div class="note-item">
+            <h3>Taken up, Set aside, or Deliberate</h3>
+            <p>Answer any comment in one click. Marking a choice as <em>Deliberate</em> carries forward into future rounds so the editor respects your style instead of repeating itself.</p>
+          </div>
+          <div class="note-item">
+            <h3>Rules for this piece &amp; Ask about this</h3>
+            <p>Pin short per-essay rules at the top of the panel, or click any comment card to bring its exact quote into Chat and argue back before deciding what to change.</p>
+          </div>
+        </div>
+        <div class="shot-pair">
+          <figure class="shot-figure">
+            <img src="./assets/mac-comments-light.webp" alt="Takarda light mode editor with sage and amber inline highlights beside structured margin comments" loading="lazy" width="1920" height="1200" />
+            <figcaption>Click any highlight in the draft or card in the margin to jump straight to the passage.</figcaption>
+          </figure>
+          <figure class="shot-figure">
+            <img src="./assets/mac-chat-light.webp" alt="Takarda chat view with attached comment context chip and formatted markdown reply" loading="lazy" width="1920" height="1200" />
+            <figcaption>Ask about a specific comment in Chat with full context attached and rendered Markdown replies.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sync-band" id="sync">
+    <div class="wrap">
+      <div class="sync-grid">
+        <div>
+          <p class="section__kicker">Mac &amp; iPhone</p>
+          <h2 class="section__heading">Draft on your phone. Let your Mac run the pass silently.</h2>
+          <p style="margin:0;color:var(--ink-soft);font-size:0.95rem;">
+            Because local AI CLIs run on macOS, Takarda pairs a clean iPhone writing sheet with a silent LaunchAgent watcher on your Mac. You never have to open the Mac app to get feedback.
+          </p>
+          <ol class="steps">
+            <li><span class="steps__num">01</span><span><strong>Write on iPhone</strong> in the same distraction-free canvas and tap <em>Ready for second read</em>.</span></li>
+            <li><span class="steps__num">02</span><span><strong>Sync via iCloud Drive</strong> through your shared <code>Takarda</code> folder — built behind a CloudKit-ready storage layer.</span></li>
+            <li><span class="steps__num">03</span><span><strong>Read back on either device</strong> once your Mac’s background watcher finishes the pass and writes the margin notes.</span></li>
+          </ol>
+        </div>
+        <div class="phones">
+          <figure class="phone-shot">
+            <img src="./assets/iphone-writing.webp" alt="Takarda iPhone app showing clean full-screen writing view of The Discovery problem" loading="lazy" width="900" height="1952" />
+            <figcaption>Distraction-free drafting</figcaption>
+          </figure>
+          <figure class="phone-shot phone-shot--offset">
+            <img src="./assets/iphone-comments.webp" alt="Takarda iPhone app showing anchored sage highlight and native bottom comments sheet" loading="lazy" width="900" height="1952" />
+            <figcaption>Synced margin comments</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="origin">
+      <div>
+        <p class="section__kicker">Origin &amp; credits</p>
+        <h2 class="section__heading" style="margin-bottom:1.1rem;">Started from Freewrite, rebuilt for honest editing.</h2>
+        <p>
+          Takarda began in September 2025 as a personal fork of <a href="https://github.com/farzaa/freewrite" target="_blank" rel="noopener">Freewrite</a> by Farza Majeed (MIT licence). The goal was simple: keep the calm, zero-chrome timer and blank page, bring it to iPhone, and add an editorial margin that challenges your thinking without ever rewriting your sentences.
+        </p>
+        <p>
+          Named <em>Takarda</em> — Hausa for paper — and written in native SwiftUI for macOS and iOS.
+        </p>
+      </div>
+      <dl class="origin__meta">
+        <div class="meta-row"><dt>Platforms</dt><dd>macOS &amp; iOS (SwiftUI)</dd></div>
+        <div class="meta-row"><dt>Local editors</dt><dd>Claude Code · Codex</dd></div>
+        <div class="meta-row"><dt>Format</dt><dd>Plain Markdown + JSON sidecar</dd></div>
+        <div class="meta-row"><dt>Source</dt><dd><a href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">alfaruqstories/takarda</a></dd></div>
+        <div class="meta-row"><dt>Licence</dt><dd>MIT (built on Freewrite)</dd></div>
+      </dl>
+    </div>
+
+    <footer class="foot">
+      <span>Built by <a href="/">Faruq Akinwunmi</a></span>
+      <span><a href="https://alfaruqstories.substack.com" target="_blank" rel="noopener">Substack</a> · <a href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">GitHub</a> · <a href="/">All projects</a></span>
+    </footer>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" id="lbClose" aria-label="Close full-size image">×</button>
+  <img id="lbImg" alt="" />
+</div>
+
+<script>
+(function () {
+  const heroImg = document.getElementById("heroImg");
+  const heroFrame = document.getElementById("heroFrame");
+  const tabs = document.querySelectorAll(".tabs button");
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbClose = document.getElementById("lbClose");
+
+  tabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tabs.forEach(b => b.setAttribute("aria-selected", "false"));
+      btn.setAttribute("aria-selected", "true");
+      heroImg.style.opacity = "0.35";
+      const nextSrc = btn.dataset.src;
+      const nextAlt = btn.dataset.alt || "";
+      const loader = new Image();
+      loader.onload = () => {
+        heroImg.src = nextSrc;
+        heroImg.alt = nextAlt;
+        heroImg.style.opacity = "1";
+      };
+      loader.src = nextSrc;
+    });
+  });
+
+  function openLightbox(src, alt) {
+    lbImg.src = src;
+    lbImg.alt = alt || "";
+    lightbox.classList.add("open");
+    lightbox.setAttribute("aria-hidden", "false");
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.setAttribute("aria-hidden", "true");
+  }
+
+  heroFrame.addEventListener("click", () => openLightbox(heroImg.src, heroImg.alt));
+  heroFrame.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openLightbox(heroImg.src, heroImg.alt);
+    }
+  });
+  document.querySelectorAll(".shot-figure img, .phone-shot img").forEach(img => {
+    img.addEventListener("click", () => openLightbox(img.src, img.alt));
+  });
+  lbClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+})();
+</script>
+</body>
+</html>

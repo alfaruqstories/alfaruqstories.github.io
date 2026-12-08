@@ -453,6 +453,11 @@
 
   /* Fey — receipt lines */
   .p10__art--fey{width:72%}
+  .p10__art--takarda{width:72%}
+  .p10__sheet{width:100%;background:rgba(255,255,255,.94);border-radius:3px;padding:7px 8px;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+  .p10__sheetline{height:2.5px;border-radius:2px;background:rgba(17,17,17,.35);width:100%}
+  .p10__sheetline--sage{background:rgba(46,125,83,.45);width:82%}
+  .p10__sheetline--amber{background:rgba(217,154,43,.58);width:68%}
   .p10__po{width:100%;display:flex;flex-direction:column;gap:5px;padding:.3rem;position:relative}
   .p10__line{height:2px;background:rgba(255,255,255,.75);border-radius:1px;width:100%}
   .p10__ok{position:absolute;right:-.2rem;bottom:-.2rem;border:1.5px solid #fff;color:#fff;font-family:var(--font-mono);font-size:.44rem;letter-spacing:.1em;padding:.12rem .24rem;border-radius:2px;transform:rotate(-8deg);background:rgba(0,0,0,.25)}
@@ -1157,6 +1162,38 @@
           </div>
         </div>
       </article>
+      <article class="p13" tabindex="0" data-href="/takarda/">
+        <div class="p13__inner">
+          <div class="p13__front">
+            <div class="p13__stamp p13__stamp--b-scallop" style="--paper:#1c1c1e">
+              <div class="p13__border"></div>
+              <span class="p13__country">MAC &amp; IOS</span>
+              <div class="p13__art p10__art--takarda">
+                <div class="p10__sheet">
+                  <div class="p10__sheetline" style="width:52%"></div>
+                  <div class="p10__sheetline"></div>
+                  <div class="p10__sheetline p10__sheetline--sage"></div>
+                  <div class="p10__sheetline" style="width:92%"></div>
+                  <div class="p10__sheetline p10__sheetline--amber"></div>
+                </div>
+              </div>
+              <span class="p13__year">2026</span>
+              <span class="p13__issue">Takarda</span>
+            </div>
+          </div>
+          <div class="p13__back">
+            <div>
+              <span class="pcard__kicker">no.13 · PERSONAL</span>
+              <h3 class="pcard__title">Takarda</h3>
+              <p class="pcard__sum">Quiet Mac &amp; iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose.</p>
+            </div>
+            <div>
+              <p class="pcard__meta"><span>writing · swiftui</span><span>2026 · live</span></p>
+              <span class="pcard__go">open landing page ↗</span>
+            </div>
+          </div>
+        </div>
+      </article>
 
     </div>
   </section>
@@ -1193,7 +1230,7 @@
 </div>
 
 <script>
-  window.FARUQ_PROJECTS = [{"slug":"fey","name":"Fey","summary":"Always-on desktop procurement agent: monitors stock, sources suppliers, drafts purchase orders across ERPs.","body":"Always-on desktop procurement agent: monitors stock, sources suppliers, drafts purchase orders across ERPs."},{"slug":"symphonyrx","name":"SymphonyRx","summary":"Multimodal onboarding and LLM orchestration: converts CSV, PDF and handwritten pharmacy data into inventory schema. 1 week → 10 minutes.","body":"Multimodal onboarding and LLM orchestration: converts CSV, PDF and handwritten pharmacy data into inventory schema. 1 week → 10 minutes."},{"slug":"rxlink","name":"RxLink","summary":"Prescription link and routing layer: connects prescriber to pharmacy to patient refill.","body":"Prescription link and routing layer: connects prescriber to pharmacy to patient refill."},{"slug":"coreos","name":"CoreOS","summary":"Internal operations platform. Reduced average order handle time from 3 hours to 37 minutes.","body":"Internal operations platform. Reduced average order handle time from 3 hours to 37 minutes."},{"slug":"dispensaryos","name":"DispensaryOS","summary":"Pharmacy POS, inventory and operating system — live across 1,000+ pharmacies in Nigeria.","body":"Pharmacy POS, inventory and operating system — live across 1,000+ pharmacies in Nigeria."},{"slug":"policy-vault","name":"Policy Vault","summary":"RAG-powered research tool over 9,000+ African policy documents. Query, compare, synthesise with natural language.","body":"RAG-powered research tool over 9,000+ African policy documents. Query, compare, synthesise with natural language."},{"slug":"dbmanager","name":"DBManager","summary":"Premium desktop database manager: 50+ databases, SSH tunnels, AI queries. Open source.","body":"Premium desktop database manager: 50+ databases, SSH tunnels, AI queries. Open source."},{"slug":"brainbridge","name":"BrainBridge","summary":"Generate portable Markdown artifacts from Obsidian vaults — carry your notes between agents.","body":"Generate portable Markdown artifacts from Obsidian vaults — carry your notes between agents."},{"slug":"how-we-cared","name":"How we cared","summary":"Famasi's 2025 annual recap — how we cared for individuals, providers and pharmacies.","body":"Famasi's 2025 annual recap — how we cared for individuals, providers and pharmacies."},{"slug":"git-steward","name":"git-steward","summary":"Local-first git worktree hygiene: scan, dashboard, checkpoint, serve. Never lose local work.","body":"Local-first git worktree hygiene: scan, dashboard, checkpoint, serve. Never lose local work."},{"slug":"mcp-ferry","name":"mcp ferry","summary":"One local gateway that aggregates every agent MCP server — one login, shared across all coding agents.","body":"One local gateway that aggregates every agent MCP server — one login, shared across all coding agents."},{"slug":"agentindex","name":"AgentIndex","summary":"A long list directory of all agent products and tools to collaborate with LLMs.","body":"A long list directory of all agent products and tools to collaborate with LLMs."}];
+  window.FARUQ_PROJECTS = [{"slug":"fey","name":"Fey","summary":"Always-on desktop procurement agent: monitors stock, sources suppliers, drafts purchase orders across ERPs.","body":"Always-on desktop procurement agent: monitors stock, sources suppliers, drafts purchase orders across ERPs."},{"slug":"symphonyrx","name":"SymphonyRx","summary":"Multimodal onboarding and LLM orchestration: converts CSV, PDF and handwritten pharmacy data into inventory schema. 1 week → 10 minutes.","body":"Multimodal onboarding and LLM orchestration: converts CSV, PDF and handwritten pharmacy data into inventory schema. 1 week → 10 minutes."},{"slug":"rxlink","name":"RxLink","summary":"Prescription link and routing layer: connects prescriber to pharmacy to patient refill.","body":"Prescription link and routing layer: connects prescriber to pharmacy to patient refill."},{"slug":"coreos","name":"CoreOS","summary":"Internal operations platform. Reduced average order handle time from 3 hours to 37 minutes.","body":"Internal operations platform. Reduced average order handle time from 3 hours to 37 minutes."},{"slug":"dispensaryos","name":"DispensaryOS","summary":"Pharmacy POS, inventory and operating system — live across 1,000+ pharmacies in Nigeria.","body":"Pharmacy POS, inventory and operating system — live across 1,000+ pharmacies in Nigeria."},{"slug":"policy-vault","name":"Policy Vault","summary":"RAG-powered research tool over 9,000+ African policy documents. Query, compare, synthesise with natural language.","body":"RAG-powered research tool over 9,000+ African policy documents. Query, compare, synthesise with natural language."},{"slug":"dbmanager","name":"DBManager","summary":"Premium desktop database manager: 50+ databases, SSH tunnels, AI queries. Open source.","body":"Premium desktop database manager: 50+ databases, SSH tunnels, AI queries. Open source."},{"slug":"brainbridge","name":"BrainBridge","summary":"Generate portable Markdown artifacts from Obsidian vaults — carry your notes between agents.","body":"Generate portable Markdown artifacts from Obsidian vaults — carry your notes between agents."},{"slug":"how-we-cared","name":"How we cared","summary":"Famasi's 2025 annual recap — how we cared for individuals, providers and pharmacies.","body":"Famasi's 2025 annual recap — how we cared for individuals, providers and pharmacies."},{"slug":"git-steward","name":"git-steward","summary":"Local-first git worktree hygiene: scan, dashboard, checkpoint, serve. Never lose local work.","body":"Local-first git worktree hygiene: scan, dashboard, checkpoint, serve. Never lose local work."},{"slug":"mcp-ferry","name":"mcp ferry","summary":"One local gateway that aggregates every agent MCP server — one login, shared across all coding agents.","body":"One local gateway that aggregates every agent MCP server — one login, shared across all coding agents."},{"slug":"agentindex","name":"AgentIndex","summary":"A long list directory of all agent products and tools to collaborate with LLMs.","body":"A long list directory of all agent products and tools to collaborate with LLMs."},{"slug":"takarda","name":"Takarda","href":"/takarda/","summary":"Quiet Mac & iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose.","body":"Quiet Mac & iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose."}];
   window.FARUQ_PROFILE = "Co-founder and Head of Product at Famasi Africa, building pharmacy infrastructure for Nigeria and emerging markets.\n\nI work across product, growth, operations, and AI product development to turn fragmented pharmacy workflows into usable software, networks, and tools.";
   window.FARUQ_PHOTOS = [{"url":"/photos/ig-608844231.jpg","alt":""},{"url":"/photos/ig-610768087.jpg","alt":""},{"url":"/photos/ig-617527867.jpg","alt":""},{"url":"/photos/ig-621600302.jpg","alt":""},{"url":"/photos/ig-624514987.jpg","alt":""},{"url":"/photos/ig-625129129.jpg","alt":""},{"url":"/photos/ig-625210636.jpg","alt":""},{"url":"/photos/ig-626762427.jpg","alt":""},{"url":"/photos/ig-627550682.jpg","alt":""},{"url":"/photos/ig-629176585.jpg","alt":""},{"url":"/photos/ig-632844679.jpg","alt":""},{"url":"/photos/ig-672967434.jpg","alt":""}];
   const MOOD_TTL = 30 * 60 * 1000;
@@ -1358,6 +1395,7 @@
     if (!name || projectMap.has(name)) return;
     projectMap.set(name, {
       name, slug: slugify(name),
+      href: card.dataset.href || "",
       status: card.querySelector(".p13__country")?.textContent.trim() || "",
       year: card.querySelector(".p13__year")?.textContent.trim() || "",
       kicker: card.querySelector(".pcard__kicker")?.textContent.trim() || "project",
@@ -1429,6 +1467,7 @@
       setExpanded("projects");
       const item = (window.FARUQ_PROJECTS || []).find(value => value.slug === project[1]) || [...projectMap.values()].find(value => value.slug === project[1]);
       if (!item) return renderRoute("/");
+      if (item.href) { location.replace(item.href); return; }
       detailView.innerHTML = `<h1>${escapeHtml(item.name)}</h1><div class="detail-view__body">${markdown(item.body || item.summary)}</div>`;
       return;
     }
@@ -1452,7 +1491,10 @@
     const card = event.target.closest(".p13");
     if (card && !document.getElementById("p13-scroll")?.classList.contains("dragging")) {
       const item = projectMap.get(card.querySelector(".p13__issue")?.textContent.trim());
-      if (item) go(`/projects/${item.slug}`);
+      if (item) {
+        if (item.href) { location.href = item.href; }
+        else { go(`/projects/${item.slug}`); }
+      }
     }
   });
   window.addEventListener("popstate", () => renderRoute(location.pathname));
