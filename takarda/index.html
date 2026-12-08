@@ -4,18 +4,18 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Takarda — Faruq</title>
-<meta name="description" content="A Freewrite fork that keeps its simple, distraction-free writing tools — and adds an AI agent as a second-read editor that leaves margin notes and never writes for you." />
+<meta name="description" content="A Freewrite fork that keeps its simple, distraction-free writing tools, with an AI agent as a second-read editor that never writes for you." />
 <link rel="canonical" href="https://alfaruqstories.github.io/takarda/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Faruq" />
 <meta property="og:title" content="Takarda — Write freely. Get a real second read." />
-<meta property="og:description" content="A Freewrite fork that keeps its simple, distraction-free writing tools — and adds an AI agent as a second-read editor that leaves margin notes and never writes for you." />
+<meta property="og:description" content="A Freewrite fork that keeps its simple, distraction-free writing tools, with an AI agent as a second-read editor that never writes for you." />
 <meta property="og:url" content="https://alfaruqstories.github.io/takarda/" />
 <meta property="og:image" content="https://alfaruqstories.github.io/takarda/assets/og-takarda.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Takarda — Write freely. Get a real second read." />
-<meta name="twitter:description" content="A Freewrite fork that keeps its simple, distraction-free writing tools — and adds an AI agent as a second-read editor that leaves margin notes and never writes for you." />
+<meta name="twitter:description" content="A Freewrite fork that keeps its simple, distraction-free writing tools, with an AI agent as a second-read editor that never writes for you." />
 <meta name="twitter:image" content="https://alfaruqstories.github.io/takarda/assets/og-takarda.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -193,17 +193,14 @@
   }
   .view-tabs {
     position: absolute;
-    left: 50%;
-    bottom: 16px;
-    transform: translateX(-50%);
+    right: 14px;
+    bottom: 14px;
     z-index: 5;
     display: inline-flex;
-    flex-wrap: nowrap;
-    max-width: calc(100% - 24px);
-    gap: 3px;
+    align-items: center;
     padding: 4px;
     border-radius: 999px;
-    background: rgba(17, 17, 17, 0.72);
+    background: rgba(17, 17, 17, 0.74);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.16);
@@ -214,20 +211,58 @@
     border: 0;
     background: transparent;
     color: rgba(255, 255, 255, 0.78);
-    font-family: var(--font-sans);
-    font-size: 0.76rem;
-    font-weight: 500;
-    white-space: nowrap;
-    padding: 0.42rem 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    width: 0;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    overflow: hidden;
     border-radius: 999px;
     cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition:
+      width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      margin 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease,
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.15s ease,
+      color 0.15s ease;
   }
-  .view-tabs button:hover { color: #ffffff; }
+  .view-tabs button svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
   .view-tabs button[aria-selected="true"] {
+    width: 32px;
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
     background: #ffffff;
     color: #111111;
-    font-weight: 600;
+  }
+  .view-tabs:hover button,
+  .view-tabs:focus-within button,
+  .view-tabs.is-open button {
+    width: 32px;
+    margin: 0 2px;
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+  .view-tabs:hover button:first-child,
+  .view-tabs:focus-within button:first-child,
+  .view-tabs.is-open button:first-child { margin-left: 0; }
+  .view-tabs:hover button:last-child,
+  .view-tabs:focus-within button:last-child,
+  .view-tabs.is-open button:last-child { margin-right: 0; }
+  .view-tabs button:not([aria-selected="true"]):hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
   }
 
   /* 3 Simple Split Cards */
@@ -489,8 +524,7 @@
     .faq { grid-template-columns: 1fr; gap: 1.25rem; }
   }
   @media (max-width: 600px) {
-    .view-tabs { bottom: 10px; padding: 3px; }
-    .view-tabs button { font-size: 0.68rem; padding: 0.32rem 0.56rem; }
+    .view-tabs { right: 10px; bottom: 10px; padding: 3px; }
     .phones { gap: 0.75rem; }
   }
 </style>
@@ -545,7 +579,7 @@
       <header class="hero">
         <h1>Write freely. Get a real second read.</h1>
         <p class="hero__sub">
-          A Freewrite fork that keeps its simple, distraction-free writing tools — and adds an AI agent as a second-read editor that leaves margin notes and never writes for you.
+          A Freewrite fork that keeps its simple, distraction-free writing tools, with an AI agent as a second-read editor that never writes for you.
         </p>
         <div class="hero__actions">
           <button type="button" class="btn-ink" id="downloadBtn">Download for Mac</button>
@@ -555,12 +589,20 @@
 
       <section class="showcase" aria-label="Screenshots">
         <div class="showcase__frame" id="heroFrame" role="button" tabindex="0" aria-label="Zoom screenshot">
-          <img id="heroImg" src="./assets/hero-mac-dark.webp" alt="Takarda on macOS in dark mode with anchored margin notes" width="2200" height="1238" />
+          <img id="heroImg" src="./assets/hero-mac-and-iphone.webp" alt="Takarda running side by side on Mac and iPhone" width="2200" height="1238" />
           <div class="view-tabs" role="tablist" aria-label="Switch preview">
-            <button type="button" role="tab" aria-selected="true" data-src="./assets/hero-mac-dark.webp" data-alt="Takarda on macOS in dark mode with anchored margin notes">Dark · Comments</button>
-            <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-light.webp" data-alt="Takarda on macOS in light paper mode with anchored margin notes">Light · Comments</button>
-            <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-chat.webp" data-alt="Takarda Ask about this chat view">Ask the editor</button>
-            <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-and-iphone.webp" data-alt="Takarda running side by side on Mac and iPhone">Mac + iPhone</button>
+            <button type="button" role="tab" aria-selected="true" aria-label="Mac and iPhone" title="Mac + iPhone" data-src="./assets/hero-mac-and-iphone.webp" data-alt="Takarda running side by side on Mac and iPhone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M1 18h14"/><rect x="16" y="8" width="6" height="12" rx="1.5"/></svg>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Dark mode" title="Dark · Comments" data-src="./assets/hero-mac-dark.webp" data-alt="Takarda on macOS in dark mode with anchored margin notes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Light mode" title="Light · Comments" data-src="./assets/hero-mac-light.webp" data-alt="Takarda on macOS in light paper mode with anchored margin notes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </button>
+            <button type="button" role="tab" aria-selected="false" aria-label="Ask the editor" title="Ask the editor" data-src="./assets/hero-mac-chat.webp" data-alt="Takarda Ask about this chat view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </button>
           </div>
         </div>
       </section>
@@ -692,10 +734,10 @@
   const downloadBtn = document.getElementById("downloadBtn");
   const downloadNote = document.getElementById("downloadNote");
   downloadBtn.addEventListener("click", () => {
-    downloadNote.textContent = "Signed Mac build coming soon — check back shortly.";
+    downloadNote.textContent = "Signed Mac build coming soon. Check back shortly.";
   });
 
-  // Floating preview switcher inside hero image
+  // Floating icon-only switcher (shows active icon; reveals others on hover or tap)
   const heroImg = document.getElementById("heroImg");
   const heroFrame = document.getElementById("heroFrame");
   const tabBar = document.querySelector(".view-tabs");
@@ -704,8 +746,14 @@
   tabs.forEach(btn => {
     btn.addEventListener("click", e => {
       e.stopPropagation();
+      const wasActive = btn.getAttribute("aria-selected") === "true";
+      if (wasActive) {
+        tabBar.classList.toggle("is-open");
+        return;
+      }
       tabs.forEach(b => b.setAttribute("aria-selected", "false"));
       btn.setAttribute("aria-selected", "true");
+      tabBar.classList.remove("is-open");
       heroImg.style.opacity = "0.35";
       const loader = new Image();
       loader.onload = () => {
@@ -716,6 +764,7 @@
       loader.src = btn.dataset.src;
     });
   });
+  document.addEventListener("click", () => tabBar.classList.remove("is-open"));
 
   // Lightbox
   const lightbox = document.getElementById("lightbox");
