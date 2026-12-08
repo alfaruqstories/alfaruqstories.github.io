@@ -4,22 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Takarda — Faruq</title>
-<meta name="description" content="Takarda (Hausa for paper) — a quiet Mac and iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your words." />
+<meta name="description" content="A Freewrite fork that keeps its simple, distraction-free writing tools — and adds an AI agent as a second-read editor that leaves margin notes and never writes for you." />
 <link rel="canonical" href="https://alfaruqstories.github.io/takarda/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Faruq" />
-<meta property="og:title" content="Takarda — Write freely. Let an editor read, never rewrite." />
-<meta property="og:description" content="A quiet Mac and iPhone writing app with a local AI editor that leaves anchored margin notes and never modifies your words." />
+<meta property="og:title" content="Takarda — Write freely. Get a real second read." />
+<meta property="og:description" content="A Freewrite fork that keeps its simple, distraction-free writing tools — and adds an AI agent as a second-read editor that leaves margin notes and never writes for you." />
 <meta property="og:url" content="https://alfaruqstories.github.io/takarda/" />
 <meta property="og:image" content="https://alfaruqstories.github.io/takarda/assets/og-takarda.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Takarda — Write freely. Let an editor read, never rewrite." />
-<meta name="twitter:description" content="A quiet Mac and iPhone writing app with a local AI editor that leaves anchored margin notes and never modifies your words." />
+<meta name="twitter:title" content="Takarda — Write freely. Get a real second read." />
+<meta name="twitter:description" content="A Freewrite fork that keeps its simple, distraction-free writing tools — and adds an AI agent as a second-read editor that leaves margin notes and never writes for you." />
 <meta name="twitter:image" content="https://alfaruqstories.github.io/takarda/assets/og-takarda.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root {
     --ground: #ffffff;
@@ -31,7 +31,6 @@
     --line: rgba(17, 17, 17, 0.14);
     --line-strong: rgba(17, 17, 17, 0.24);
     --font-sans: "Manrope", sans-serif;
-    --font-display: "Cormorant Garamond", serif;
     --font-mono: "IBM Plex Mono", monospace;
   }
   body.mood-misty    { --ground: #eaf3fa; --paper-strong: #e2edf6; }
@@ -102,92 +101,18 @@
     gap: 0.55rem 0.7rem;
     padding: 0.4rem 0.2rem 0;
   }
-  .side__icons a,
-  .mood-toggle {
+  .side__icons a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: var(--ink);
     opacity: 0.75;
-    transition: opacity 0.15s ease, transform 0.2s ease;
+    transition: opacity 0.15s ease;
   }
   .side__icons a:hover { opacity: 1; }
-  .mood-toggle {
-    width: 19px;
-    height: 19px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-  }
-  .mood-toggle:hover { opacity: 1; transform: rotate(90deg); }
 
   .burger { display: none; }
   .scrim { display: none; }
-
-  /* ---------- Mood popup (reused from index.html) ---------- */
-  .mood-pop {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(17, 17, 17, 0.35);
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 2.5rem;
-  }
-  .mood-pop.open { display: flex; }
-  .mood-pop__card {
-    background: var(--paper);
-    border-radius: 14px;
-    padding: 1.6rem 1.7rem 1.4rem;
-    max-width: 22rem;
-    width: calc(100% - 2rem);
-    box-shadow: 0 20px 60px rgba(17, 17, 17, 0.3);
-  }
-  .mood-pop__card h2 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.5rem;
-    margin: 0 0 0.3rem;
-  }
-  .mood-pop__card p {
-    font-size: 0.78rem;
-    color: var(--ink-soft);
-    margin: 0 0 1.1rem;
-  }
-  .mood-pop__grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.5rem;
-  }
-  .mood-pop__grid button {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--paper-strong);
-    padding: 0.6rem 0.2rem;
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink);
-    cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
-  .mood-pop__grid button:hover { transform: translateY(-2px); border-color: var(--ink); }
-  .mood-pop__dismiss {
-    margin-top: 1rem;
-    background: none;
-    border: none;
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-    cursor: pointer;
-    padding: 0;
-  }
-  .mood-pop__dismiss:hover { color: var(--ink); }
 
   /* ---------- Main Content ---------- */
   .main {
@@ -203,68 +128,58 @@
   .hero {
     margin-bottom: 2.25rem;
   }
-  .kicker {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0 0 0.8rem;
-  }
   .hero h1 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(2.5rem, 5vw, 4.1rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    margin: 0 0 1rem;
-    max-width: 19ch;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.9rem;
   }
-  .hero h1 em { font-style: italic; font-weight: 500; }
   .hero__sub {
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.55rem;
     font-size: 1rem;
     color: var(--ink-soft);
-    max-width: 54ch;
-    line-height: 1.6;
+    max-width: 58ch;
+    line-height: 1.62;
   }
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1.25rem;
+    gap: 0.75rem 1.15rem;
   }
   .btn-ink {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.68rem 1.25rem;
+    gap: 0.5rem;
+    padding: 0.72rem 1.35rem;
     border-radius: 999px;
+    border: 0;
     background: var(--ink);
     color: var(--paper);
     text-decoration: none;
-    font-size: 0.84rem;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
     font-weight: 600;
+    cursor: pointer;
     transition: opacity 0.15s ease;
   }
   .btn-ink:hover { opacity: 0.84; }
-  .link-quiet {
-    font-size: 0.84rem;
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 1px;
+  .download-note {
+    font-size: 0.82rem;
+    color: var(--ink-faint);
   }
-  .link-quiet:hover { color: var(--ink); border-color: var(--ink); }
 
-  /* Hero Showcase */
+  /* Hero Showcase with hovering switcher pill */
   .showcase {
     margin-bottom: 4.5rem;
   }
   .showcase__frame {
+    position: relative;
     border-radius: 18px;
     overflow: hidden;
-    background: #0d0d0f;
+    background: #141416;
     aspect-ratio: 16 / 9;
     cursor: zoom-in;
     box-shadow: 0 20px 56px rgba(17, 17, 17, 0.14);
@@ -276,53 +191,46 @@
     object-fit: cover;
     transition: opacity 0.2s ease;
   }
-  .showcase__bar {
-    margin-top: 0.95rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.85rem;
-  }
   .view-tabs {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 5;
     display: inline-flex;
-    flex-wrap: wrap;
-    max-width: 100%;
-    gap: 0.22rem;
-    padding: 0.22rem;
+    flex-wrap: nowrap;
+    max-width: calc(100% - 24px);
+    gap: 3px;
+    padding: 4px;
     border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--paper-strong);
+    background: rgba(17, 17, 17, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+    cursor: default;
   }
   .view-tabs button {
     border: 0;
     background: transparent;
-    color: var(--ink-soft);
+    color: rgba(255, 255, 255, 0.78);
     font-family: var(--font-sans);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 500;
+    white-space: nowrap;
     padding: 0.42rem 0.85rem;
     border-radius: 999px;
     cursor: pointer;
     transition: background 0.15s ease, color 0.15s ease;
   }
-  .view-tabs button:hover { color: var(--ink); }
+  .view-tabs button:hover { color: #ffffff; }
   .view-tabs button[aria-selected="true"] {
-    background: var(--ink);
-    color: var(--paper);
-  }
-  .showcase__note {
-    margin: 0;
-    font-size: 0.78rem;
-    color: var(--ink-faint);
-  }
-  .showcase__note a {
-    color: var(--ink-soft);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    background: #ffffff;
+    color: #111111;
+    font-weight: 600;
   }
 
-  /* 3 Simple Split Cards (Expo's cleanest layout piece, styled in Faruq's tokens) */
+  /* 3 Simple Split Cards */
   .cards {
     display: grid;
     gap: 2.25rem;
@@ -345,17 +253,18 @@
     padding: 0.75rem 0.75rem 0.75rem 0.5rem;
   }
   .split-card__copy h2 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(1.65rem, 2.5vw, 2.15rem);
-    line-height: 1.08;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
     margin: 0;
   }
   .split-card__copy p {
     margin: 1.5rem 0 0;
     font-size: 0.9rem;
     color: var(--ink-soft);
-    line-height: 1.6;
+    line-height: 1.62;
   }
   .split-card__copy code {
     font-family: var(--font-mono);
@@ -437,10 +346,11 @@
     align-items: start;
   }
   .faq__title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.75rem;
-    line-height: 1.1;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     margin: 0;
   }
   .faq__list {
@@ -578,9 +488,9 @@
     .split-card { grid-template-columns: 1fr; min-height: auto; }
     .faq { grid-template-columns: 1fr; gap: 1.25rem; }
   }
-  @media (max-width: 560px) {
-    .view-tabs { width: 100%; border-radius: 14px; }
-    .view-tabs button { font-size: 0.74rem; padding: 0.38rem 0.7rem; }
+  @media (max-width: 600px) {
+    .view-tabs { bottom: 10px; padding: 3px; }
+    .view-tabs button { font-size: 0.68rem; padding: 0.32rem 0.56rem; }
     .phones { gap: 0.75rem; }
   }
 </style>
@@ -613,12 +523,14 @@
         <a href="https://instagram.com/theunpublishedgallery" aria-label="Instagram" title="Instagram">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </a>
+        <!--
         <a href="https://alfaruqstories.substack.com" aria-label="Substack" title="Substack">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><rect x="4" y="4.5" width="16" height="2.6" rx="1.3"/><rect x="4" y="9.2" width="16" height="4" rx="1.6"/><rect x="4" y="15.2" width="16" height="4" rx="1.6"/></svg>
         </a>
         <button class="mood-toggle" aria-label="Change mood" title="Change mood">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/><circle cx="9" cy="9.5" r="0.6" fill="currentColor" stroke="none"/><circle cx="15" cy="9.5" r="0.6" fill="currentColor" stroke="none"/></svg>
         </button>
+        -->
       </div>
     </div>
     <div></div>
@@ -631,31 +543,25 @@
       <button type="button" class="burger" aria-label="Open menu">Menu</button>
 
       <header class="hero">
-        <p class="kicker">Takarda · Hausa for paper · macOS &amp; iOS</p>
-        <h1>Write freely. Let an editor read, <em>never rewrite.</em></h1>
+        <h1>Write freely. Get a real second read.</h1>
         <p class="hero__sub">
-          A quiet writing app for Mac and iPhone. Your local Claude Code or Codex leaves anchored margin notes and never modifies a single word you wrote.
+          A Freewrite fork that keeps its simple, distraction-free writing tools — and adds an AI agent as a second-read editor that leaves margin notes and never writes for you.
         </p>
         <div class="hero__actions">
-          <a class="btn-ink" href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">View on GitHub ↗</a>
-          <a class="link-quiet" href="/">← All projects</a>
+          <button type="button" class="btn-ink" id="downloadBtn">Download for Mac</button>
+          <span class="download-note" id="downloadNote">macOS &amp; iOS · build coming soon</span>
         </div>
       </header>
 
       <section class="showcase" aria-label="Screenshots">
         <div class="showcase__frame" id="heroFrame" role="button" tabindex="0" aria-label="Zoom screenshot">
           <img id="heroImg" src="./assets/hero-mac-dark.webp" alt="Takarda on macOS in dark mode with anchored margin notes" width="2200" height="1238" />
-        </div>
-        <div class="showcase__bar">
           <div class="view-tabs" role="tablist" aria-label="Switch preview">
             <button type="button" role="tab" aria-selected="true" data-src="./assets/hero-mac-dark.webp" data-alt="Takarda on macOS in dark mode with anchored margin notes">Dark · Comments</button>
             <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-light.webp" data-alt="Takarda on macOS in light paper mode with anchored margin notes">Light · Comments</button>
             <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-chat.webp" data-alt="Takarda Ask about this chat view">Ask the editor</button>
             <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-and-iphone.webp" data-alt="Takarda running side by side on Mac and iPhone">Mac + iPhone</button>
           </div>
-          <p class="showcase__note">
-            Sample essay: <a href="/posts/the-discovery-problem">The Discovery problem</a> · click any image to zoom.
-          </p>
         </div>
       </section>
 
@@ -697,7 +603,7 @@
           <div class="split-card__copy">
             <h2>Never touches your words</h2>
             <p>
-              Every pass hashes your Markdown file with SHA-256 before and after. Notes live in a companion <code>.editor.json</code> file, uses the Claude Code or Codex already on your Mac with no API keys, and drops any rewrite suggestions.
+              Every pass hashes your Markdown file with SHA-256 before and after. Notes live in a companion <code>.editor.json</code> file, use the Claude Code or Codex already on your Mac with no API keys, and drop any rewrite suggestions.
             </p>
           </div>
           <div class="split-card__well">
@@ -744,35 +650,17 @@
               <svg class="faq-item__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
               How does it relate to Freewrite?
             </summary>
-            <p>Started in September 2025 as a personal fork of Farza Majeed’s open-source Freewrite (MIT), then expanded to iPhone with anchored margin editing.</p>
+            <p>Started in September 2025 as a fork of Farza Majeed’s open-source Freewrite (MIT), keeping its simple freewriting tools while adding iPhone support and an agent-powered second-read editor.</p>
           </details>
         </div>
       </section>
 
       <footer class="page-foot">
         <span>Takarda · SwiftUI for macOS &amp; iOS · Built on <a href="https://github.com/farzaa/freewrite" target="_blank" rel="noopener">Freewrite (MIT)</a></span>
-        <span><a href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">GitHub ↗</a> · <a href="/">← Back to portfolio</a></span>
+        <span><a href="/">← Back to portfolio</a></span>
       </footer>
     </div>
   </main>
-</div>
-
-<div class="mood-pop" id="moodPop" role="dialog" aria-modal="true" aria-label="Pick a mood">
-  <div class="mood-pop__card">
-    <h2>Pick a mood</h2>
-    <p>Changes the background across the site for 30 minutes.</p>
-    <div class="mood-pop__grid">
-      <button type="button" data-mood="misty">misty</button>
-      <button type="button" data-mood="mint">mint</button>
-      <button type="button" data-mood="cream">cream</button>
-      <button type="button" data-mood="blush">blush</button>
-      <button type="button" data-mood="lavender">lavender</button>
-      <button type="button" data-mood="sky">sky</button>
-      <button type="button" data-mood="peach">peach</button>
-      <button type="button" data-mood="paper">paper</button>
-    </div>
-    <button type="button" class="mood-pop__dismiss" id="moodDismiss">or keep it plain</button>
-  </div>
 </div>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">
@@ -782,37 +670,17 @@
 
 <script>
 (function () {
+  // Respect any active site mood from the main portfolio page
   const MOOD_TTL = 30 * 60 * 1000;
   const moods = {
     paper: "", misty: "mood-misty", mint: "mood-mint", cream: "mood-cream",
     blush: "mood-blush", lavender: "mood-lavender", sky: "mood-sky", peach: "mood-peach"
   };
-  function applyMood(name) {
-    document.body.classList.remove(...Object.values(moods).filter(Boolean));
-    if (moods[name]) document.body.classList.add(moods[name]);
-  }
   const savedName = localStorage.getItem("faruq-mood");
   const savedAt = parseInt(localStorage.getItem("faruq-mood-at") || "0", 10);
-  if (savedName && savedName in moods && Date.now() - savedAt < MOOD_TTL) applyMood(savedName);
-
-  const moodPop = document.getElementById("moodPop");
-  const closeMood = () => moodPop.classList.remove("open");
-  document.querySelectorAll(".mood-toggle").forEach(b => b.addEventListener("click", () => moodPop.classList.add("open")));
-  moodPop.addEventListener("click", e => { if (e.target === moodPop) closeMood(); });
-  document.querySelectorAll(".mood-pop__grid button").forEach(b => {
-    b.addEventListener("click", () => {
-      localStorage.setItem("faruq-mood", b.dataset.mood);
-      localStorage.setItem("faruq-mood-at", String(Date.now()));
-      applyMood(b.dataset.mood);
-      closeMood();
-    });
-  });
-  document.getElementById("moodDismiss").addEventListener("click", () => {
-    localStorage.setItem("faruq-mood", "paper");
-    localStorage.setItem("faruq-mood-at", String(Date.now()));
-    applyMood("paper");
-    closeMood();
-  });
+  if (savedName && moods[savedName] && Date.now() - savedAt < MOOD_TTL) {
+    document.body.classList.add(moods[savedName]);
+  }
 
   // Mobile nav drawer
   const burger = document.querySelector(".burger");
@@ -820,12 +688,22 @@
   burger.addEventListener("click", () => document.body.classList.toggle("nav-open"));
   scrim.addEventListener("click", () => document.body.classList.remove("nav-open"));
 
-  // Hero view switcher
+  // Download button feedback until a notarised Mac release is published
+  const downloadBtn = document.getElementById("downloadBtn");
+  const downloadNote = document.getElementById("downloadNote");
+  downloadBtn.addEventListener("click", () => {
+    downloadNote.textContent = "Signed Mac build coming soon — check back shortly.";
+  });
+
+  // Floating preview switcher inside hero image
   const heroImg = document.getElementById("heroImg");
   const heroFrame = document.getElementById("heroFrame");
+  const tabBar = document.querySelector(".view-tabs");
   const tabs = document.querySelectorAll(".view-tabs button");
+  tabBar.addEventListener("click", e => e.stopPropagation());
   tabs.forEach(btn => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
       tabs.forEach(b => b.setAttribute("aria-selected", "false"));
       btn.setAttribute("aria-selected", "true");
       heroImg.style.opacity = "0.35";
@@ -858,7 +736,7 @@
   });
   document.getElementById("lbClose").addEventListener("click", closeLb);
   lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLb(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeLb(); closeMood(); document.body.classList.remove("nav-open"); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeLb(); document.body.classList.remove("nav-open"); } });
 })();
 </script>
 </body>
