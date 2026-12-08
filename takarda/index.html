@@ -3,707 +3,1365 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Takarda — Write freely. Let an editor read, never rewrite.</title>
-<meta name="description" content="Takarda (Hausa for paper) is a quiet writing app for Mac and iPhone with a built-in local AI editor that leaves anchored margin notes using Claude Code or Codex — without ever touching your words." />
+<title>Takarda — An editor built for writers</title>
+<meta name="description" content="Write freely on Mac and iPhone. Your local Claude Code or Codex reads your draft, leaves anchored margin notes, and never rewrites a single word you wrote." />
 <link rel="canonical" href="https://alfaruqstories.github.io/takarda/" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23ffffff' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ctext x='32' y='44' font-family='Inter,sans-serif' font-weight='600' font-size='34' fill='%23ffffff' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Faruq" />
-<meta property="og:title" content="Takarda — Write freely. Let an editor read, never rewrite." />
-<meta property="og:description" content="A quiet Mac and iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose." />
+<meta property="og:site_name" content="Takarda" />
+<meta property="og:title" content="Takarda — An editor built for writers" />
+<meta property="og:description" content="Write freely on Mac and iPhone. Your local Claude Code or Codex leaves anchored margin notes and never rewrites your prose." />
 <meta property="og:url" content="https://alfaruqstories.github.io/takarda/" />
 <meta property="og:image" content="https://alfaruqstories.github.io/takarda/assets/og-takarda.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Takarda — Write freely. Let an editor read, never rewrite." />
-<meta name="twitter:description" content="A quiet Mac and iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose." />
+<meta name="twitter:title" content="Takarda — An editor built for writers" />
+<meta name="twitter:description" content="Write freely on Mac and iPhone. Your local Claude Code or Codex leaves anchored margin notes and never rewrites your prose." />
 <meta name="twitter:image" content="https://alfaruqstories.github.io/takarda/assets/og-takarda.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --ground: #ffffff;
-    --surface: #f6f4ef;
-    --ink: #111111;
-    --ink-soft: rgba(17, 17, 17, 0.66);
-    --ink-faint: rgba(17, 17, 17, 0.44);
-    --line: rgba(17, 17, 17, 0.13);
-    --line-strong: rgba(17, 17, 17, 0.24);
+    --bg: #ffffff;
+    --bg-subtle: #f6f7f9;
+    --bg-element: #eceef1;
+    --bg-element-hover: #e2e5ea;
+    --ink: #11181c;
+    --ink-secondary: #60646c;
+    --ink-muted: #889096;
+    --border: #e4e6ea;
+    --border-strong: #d5d8de;
+    --black: #000000;
     --sage: #2e7d53;
-    --sage-bg: rgba(46, 125, 83, 0.12);
-    --amber: #b37317;
-    --amber-bg: rgba(217, 154, 43, 0.18);
-    --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-display: "Cormorant Garamond", Georgia, serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-    --max-w: 1120px;
+    --amber: #c27803;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --container: 1232px;
   }
 
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--ground);
+    background: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.62;
+    line-height: 1.55;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
-  a { color: inherit; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
 
-  /* ---------- top nav ---------- */
-  .topbar {
+  .container {
+    width: 100%;
+    max-width: calc(var(--container) + 48px);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Sticky Top Navigation ---------- */
+  .nav {
     position: sticky;
     top: 0;
-    z-index: 40;
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+    z-index: 50;
+    height: 68px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
   }
-  .topbar__inner {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    padding: 0.9rem 1.5rem;
+  .nav__inner {
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 16px;
   }
-  .crumb {
+  .nav__left {
     display: flex;
     align-items: center;
-    gap: 0.65rem;
-    font-size: 0.84rem;
+    gap: 8px;
   }
-  .crumb a {
-    text-decoration: none;
-    color: var(--ink-soft);
-    transition: color 0.15s ease;
-  }
-  .crumb a:hover { color: var(--ink); }
-  .crumb__sep { color: var(--ink-faint); }
-  .crumb__cur { font-weight: 600; color: var(--ink); }
-
-  .topnav {
-    display: flex;
+  .brand {
+    display: inline-flex;
     align-items: center;
-    gap: 1.4rem;
-    font-size: 0.82rem;
-  }
-  .topnav a {
-    text-decoration: none;
-    color: var(--ink-soft);
-    transition: color 0.15s ease;
-  }
-  .topnav a:hover { color: var(--ink); }
-  .topnav a.topnav__cta {
+    gap: 9px;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.025em;
     color: var(--ink);
-    font-weight: 600;
-    padding: 0.38rem 0.85rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
+    margin-right: 12px;
   }
-  .topnav a.topnav__cta:hover {
-    background: var(--ink);
+  .brand__mark {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--black);
     color: #ffffff;
-    border-color: var(--ink);
   }
-
-  /* ---------- container ---------- */
-  .wrap {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    padding: 0 1.5rem;
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
   }
-
-  /* ---------- hero ---------- */
-  .hero {
-    padding: 3rem 0 2.1rem;
-  }
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0 0 0.95rem;
-  }
-  .hero__title {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(2.55rem, 5.4vw, 4.4rem);
-    line-height: 1.01;
-    letter-spacing: -0.02em;
-    margin: 0 0 1.15rem;
-    max-width: 21ch;
-  }
-  .hero__title em {
-    font-style: italic;
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    font-size: 14px;
     font-weight: 500;
+    color: var(--ink-secondary);
+    transition: background 0.15s ease, color 0.15s ease;
   }
-  .hero__lead {
-    font-size: clamp(1.02rem, 1.4vw, 1.15rem);
-    color: var(--ink-soft);
-    max-width: 58ch;
-    margin: 0 0 2rem;
-    line-height: 1.65;
+  .nav__link:hover { color: var(--ink); background: var(--bg-subtle); }
+  .nav__link--active {
+    background: var(--bg-element);
+    color: var(--ink);
+  }
+  .nav__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav__gh {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    border-radius: 999px;
+    transition: color 0.15s ease;
+  }
+  .nav__gh:hover { color: var(--ink); }
+  .btn-nav-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-nav-outline:hover { background: var(--bg-subtle); border-color: #c1c6ce; }
+  .btn-nav-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--black);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.15s ease;
+  }
+  .btn-nav-solid:hover { opacity: 0.85; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 68px 0 0;
+    text-align: center;
+  }
+  .hero__copy {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero__h1 {
+    margin: 0;
+    font-size: clamp(40px, 5.4vw, 64px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .hero__sub {
+    margin: 22px 0 0;
+    max-width: 50ch;
+    font-size: clamp(18px, 2.1vw, 22px);
+    font-weight: 500;
+    line-height: 1.38;
+    letter-spacing: -0.015em;
+    color: var(--ink-secondary);
+    text-wrap: pretty;
   }
   .hero__actions {
+    margin-top: 28px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.85rem 1.25rem;
+    justify-content: center;
+    gap: 10px;
   }
-  .btn-primary {
+  .btn-pill-black {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.78rem 1.35rem;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
     border-radius: 999px;
-    background: var(--ink);
+    border: 0;
+    background: var(--black);
     color: #ffffff;
-    text-decoration: none;
-    font-size: 0.88rem;
-    font-weight: 600;
-    transition: transform 0.15s ease, opacity 0.15s ease;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.15s ease;
   }
-  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
-  .btn-link {
-    font-size: 0.88rem;
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 0.15rem;
-    transition: color 0.15s ease, border-color 0.15s ease;
+  .btn-pill-black:hover { opacity: 0.86; }
+  .btn-pill-gray {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--bg-element);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s ease;
   }
-  .btn-link:hover { color: var(--ink); border-color: var(--ink); }
+  .btn-pill-gray:hover { background: var(--bg-element-hover); }
 
-  /* ---------- marketing showcase ---------- */
-  .stage {
-    padding: 0.5rem 0 4.5rem;
+  .cmd-pill {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    height: 50px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    font-family: var(--font-mono);
+    font-size: 14.5px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    max-width: 100%;
   }
-  .stage__frame {
+  .cmd-pill:hover { border-color: var(--border-strong); background: var(--bg-element); }
+  .cmd-pill__prompt { color: var(--ink-muted); user-select: none; }
+  .cmd-pill__text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cmd-pill__icon {
+    display: inline-flex;
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+  }
+
+  /* ---------- Full-Width Hero Showcase ---------- */
+  .showcase {
+    margin-top: 56px;
+  }
+  .showcase__frame {
     position: relative;
-    border-radius: 18px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
     overflow: hidden;
     background: #141416;
-    box-shadow: 0 24px 70px rgba(17, 17, 17, 0.16), 0 4px 16px rgba(17, 17, 17, 0.08);
-    aspect-ratio: 16 / 9;
     cursor: zoom-in;
+    box-shadow: 0 24px 64px rgba(17, 24, 28, 0.12);
   }
-  .stage__frame img {
+  .showcase__frame img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.2s ease;
   }
-  .stage__controls {
-    margin-top: 1.25rem;
+  .showcase__bar {
+    margin-top: 16px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 12px;
   }
-  .tabs {
+  .view-tabs {
     display: inline-flex;
     flex-wrap: wrap;
     max-width: 100%;
-    gap: 0.3rem;
-    padding: 0.28rem;
-    border: 1px solid var(--line);
+    gap: 4px;
+    padding: 4px;
     border-radius: 999px;
-    background: var(--surface);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
   }
-  .tabs button {
-    appearance: none;
+  .view-tabs button {
     border: 0;
     background: transparent;
-    color: var(--ink-soft);
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    font-size: 13px;
     font-weight: 500;
-    padding: 0.45rem 0.95rem;
+    padding: 7px 14px;
     border-radius: 999px;
     cursor: pointer;
     transition: background 0.15s ease, color 0.15s ease;
   }
-  .tabs button:hover { color: var(--ink); }
-  .tabs button[aria-selected="true"] {
-    background: var(--ink);
+  .view-tabs button:hover { color: var(--ink); }
+  .view-tabs button[aria-selected="true"] {
+    background: var(--black);
     color: #ffffff;
   }
-  .stage__caption {
-    font-size: 0.82rem;
-    color: var(--ink-faint);
+  .showcase__credit {
     margin: 0;
+    font-size: 13px;
+    color: var(--ink-secondary);
   }
-  .stage__caption a {
-    color: var(--ink-soft);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .showcase__credit a {
+    color: var(--ink);
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 1px;
   }
 
-  /* ---------- principles strip ---------- */
-  .section {
-    padding: 4.5rem 0;
-    border-top: 1px solid var(--line);
-  }
-  .section__kicker {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin: 0 0 0.8rem;
-  }
-  .section__heading {
-    font-family: var(--font-display);
+  /* ---------- Section Lead-In ---------- */
+  .lead-heading {
+    margin: 96px 0 40px;
+    text-align: center;
+    font-size: clamp(28px, 3.2vw, 36px);
     font-weight: 600;
-    font-size: clamp(2rem, 3.6vw, 3rem);
-    line-height: 1.06;
-    letter-spacing: -0.015em;
-    margin: 0 0 2.5rem;
-    max-width: 24ch;
+    line-height: 1.15;
+    letter-spacing: -0.028em;
+    color: var(--ink);
   }
 
-  .pillars {
+  /* ---------- 3 Stacked Split Feature Cards (Expo 1:2 pattern) ---------- */
+  .feature-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .feature-card {
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    padding: 24px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
+    grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.95fr);
+    gap: 24px;
+    min-height: 560px;
   }
-  .pillar {
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line-strong);
+  .feature-card__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 24px 16px 16px;
   }
-  .pillar__num {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--ink-faint);
-    margin: 0 0 0.7rem;
-  }
-  .pillar h3 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    margin: 0 0 0.55rem;
-    letter-spacing: -0.01em;
-  }
-  .pillar p {
+  .feature-card__title {
     margin: 0;
-    font-size: 0.93rem;
-    color: var(--ink-soft);
-    line-height: 1.65;
+    font-size: clamp(26px, 2.6vw, 32px);
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    color: var(--ink);
   }
-
-  /* ---------- editorial craft split ---------- */
-  .split {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-    gap: 3.5rem;
-    align-items: start;
+  .feature-card__body {
+    margin: 24px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-secondary);
   }
-  .notes-list {
-    display: grid;
-    gap: 1.75rem;
-  }
-  .note-item {
-    padding-left: 1.1rem;
-    border-left: 2px solid var(--line-strong);
-  }
-  .note-item--sage { border-left-color: var(--sage); }
-  .note-item--amber { border-left-color: var(--amber); }
-  .note-item h3 {
-    font-size: 0.98rem;
-    font-weight: 700;
-    margin: 0 0 0.35rem;
+  .feature-card__well {
+    border-radius: 14px;
+    background: var(--bg-subtle);
+    padding: 28px;
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    justify-content: center;
+    overflow: hidden;
   }
-  .note-item p {
-    margin: 0;
-    font-size: 0.92rem;
-    color: var(--ink-soft);
-  }
-  .swatch {
-    display: inline-block;
-    padding: 0.08rem 0.42rem;
-    border-radius: 4px;
-    font-size: 0.76rem;
-    font-weight: 600;
-  }
-  .swatch--sage { background: var(--sage-bg); color: var(--sage); }
-  .swatch--amber { background: var(--amber-bg); color: var(--amber); }
 
-  .shot-pair {
-    display: grid;
-    gap: 1.25rem;
-  }
-  .shot-figure {
-    margin: 0;
-  }
-  .shot-figure img {
-    display: block;
+  /* Well 1: Light UI screenshot */
+  .well-shot {
     width: 100%;
     height: auto;
     border-radius: 12px;
-    border: 1px solid var(--line);
-    box-shadow: 0 14px 40px rgba(17, 17, 17, 0.07);
+    border: 1px solid var(--border);
+    box-shadow: 0 14px 36px rgba(17, 24, 28, 0.08);
     cursor: zoom-in;
-  }
-  .shot-figure figcaption {
-    margin-top: 0.65rem;
-    font-size: 0.8rem;
-    color: var(--ink-faint);
+    display: block;
   }
 
-  /* ---------- mobile sync section ---------- */
-  .sync-band {
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 4.5rem 0;
+  /* Well 2: Dual iPhone comparison (mirrors Expo PR proof card) */
+  .pr-mock {
+    width: 100%;
+    max-width: 660px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px 20px;
+    box-shadow: 0 12px 32px rgba(17, 24, 28, 0.06);
   }
-  .sync-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: 3.5rem;
+  .pr-mock__head {
+    display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
   }
-  .steps {
-    list-style: none;
-    margin: 1.8rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: 1.15rem;
+  .pr-mock__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e6f4ec;
+    color: #1c6b42;
+    font-weight: 600;
+    font-size: 12px;
   }
-  .steps li {
-    display: grid;
-    grid-template-columns: 2.2rem minmax(0, 1fr);
-    gap: 0.6rem;
-    align-items: baseline;
-    font-size: 0.94rem;
-    color: var(--ink-soft);
-  }
-  .steps strong { color: var(--ink); font-weight: 600; }
-  .steps__num {
+  .pr-mock__meta {
+    color: var(--ink-secondary);
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--ink-faint);
+    font-size: 12px;
   }
-  .phones {
+  .pr-mock__phones {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    align-items: start;
+    gap: 16px;
   }
-  .phone-shot {
+  .pr-mock__col {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px 14px;
+    background: #fafbfc;
+    text-align: center;
+  }
+  .pr-mock__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+  .pr-mock__phone {
+    width: 78%;
+    max-width: 196px;
+    height: auto;
+    border-radius: 20px;
+    border: 4px solid #18181b;
+    box-shadow: 0 10px 24px rgba(17, 24, 28, 0.14);
+    cursor: zoom-in;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Well 3: Dark terminal verification window (mirrors Expo Card 3) */
+  .term-mock {
+    width: 100%;
+    max-width: 640px;
+    border-radius: 14px;
+    background: #111317;
+    border: 1px solid #262930;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+    color: #e4e6eb;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.72;
+  }
+  .term-mock__bar {
+    height: 38px;
+    padding: 0 14px;
+    background: #181b21;
+    border-bottom: 1px solid #262930;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .term-mock__dots {
+    display: flex;
+    gap: 7px;
+  }
+  .term-mock__dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #363a45;
+  }
+  .term-mock__title {
+    font-size: 12px;
+    color: #8b919d;
+  }
+  .term-mock__body {
+    padding: 20px 22px 24px;
+  }
+  .t-dim { color: #717887; }
+  .t-green { color: #56d38b; }
+  .t-amber { color: #f5b851; }
+  .t-blue { color: #79b8ff; }
+  .t-white { color: #ffffff; font-weight: 500; }
+
+  /* ---------- Tooling Pill Cloud ---------- */
+  .tooling {
+    padding: 116px 0;
+    text-align: center;
+  }
+  .tooling__eyebrow {
+    margin: 0 0 36px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+  .pill-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+  .tool-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ---------- Subtle Split Feature Card (matches Expo Tutorial card) ---------- */
+  .tutorial-card {
+    border-radius: 24px;
+    background: var(--bg-subtle);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.25fr);
+    gap: 40px;
+    align-items: stretch;
+  }
+  .tutorial-card__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .tutorial-card__title {
+    margin: 0 0 12px;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .tutorial-card__body {
     margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    max-width: 38ch;
   }
-  .phone-shot img {
+  .btn-pill-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--bg-element);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.15s ease;
+  }
+  .btn-pill-sm:hover { background: var(--bg-element-hover); }
+  .tutorial-card__media img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 24px;
-    border: 1px solid var(--line);
-    box-shadow: 0 18px 46px rgba(17, 17, 17, 0.11);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 16px 40px rgba(17, 24, 28, 0.09);
     cursor: zoom-in;
   }
-  .phone-shot--offset { margin-top: 2rem; }
-  .phone-shot figcaption {
-    margin-top: 0.6rem;
-    font-size: 0.78rem;
-    color: var(--ink-faint);
-    text-align: center;
-  }
 
-  /* ---------- origin & footer ---------- */
-  .origin {
-    padding: 4.25rem 0 3.5rem;
+  /* ---------- 3-Column Bento Grid ---------- */
+  .bento-section {
+    padding: 84px 0 64px;
+  }
+  .bento-section__title {
+    margin: 0 0 40px;
+    text-align: center;
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+  .bento-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: 3rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .bento-card {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .bento-card__icon {
+    width: 24px;
+    height: 24px;
+    color: var(--ink);
+  }
+  .bento-card__title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .bento-card__body {
+    margin: 0 0 16px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+  .text-link {
+    display: inline-block;
+    font-size: 14px;
+    color: var(--ink-secondary);
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 1px;
+    transition: opacity 0.15s ease, color 0.15s ease;
+  }
+  .text-link:hover { color: var(--ink); opacity: 0.72; }
+
+  /* ---------- Inverted Solid Black CLI Banner ---------- */
+  .cli-banner {
+    margin: 24px 0 88px;
+    border-radius: 20px;
+    background: var(--black);
+    color: #ffffff;
+    padding: 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .cli-banner__title {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 2.4vw, 28px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .cli-banner__sub {
+    margin: 0 0 26px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #9ba1a6;
+    max-width: 40ch;
+  }
+  .btn-pill-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #000000;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: opacity 0.15s ease;
+  }
+  .btn-pill-white:hover { opacity: 0.88; }
+
+  .cli-box {
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #0a0b0d;
+    padding: 18px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 148px;
+  }
+  .cli-box__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .cli-box__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cli-box__copy {
+    border: 0;
+    background: transparent;
+    color: #9ba1a6;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    transition: color 0.15s ease;
+  }
+  .cli-box__copy:hover { color: #ffffff; }
+  .cli-box__cmd {
+    font-family: var(--font-mono);
+    font-size: 14.5px;
+    color: #e6edf3;
+    word-break: break-all;
+  }
+  .c-dash { color: #687076; }
+  .c-cmd { color: #c084fc; }
+  .c-flag { color: #4ade80; }
+
+  /* ---------- 2-Column Split FAQ Accordion ---------- */
+  .faq {
+    padding: 20px 0 96px;
+    display: grid;
+    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.15fr);
+    gap: 40px;
     align-items: start;
   }
-  .origin p {
-    margin: 0 0 1rem;
-    font-size: 0.95rem;
-    color: var(--ink-soft);
-    max-width: 56ch;
-  }
-  .origin__meta {
-    display: grid;
-    gap: 0.75rem;
-    font-size: 0.84rem;
-    padding-top: 0.4rem;
-  }
-  .meta-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 0.65rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .meta-row dt {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .meta-row dd {
+  .faq__title {
     margin: 0;
-    color: var(--ink);
-    text-align: right;
+    font-size: clamp(24px, 2.6vw, 28px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
-  .meta-row a { text-decoration: underline; text-underline-offset: 3px; }
+  .faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .faq-item {
+    border-radius: 12px;
+    transition: background 0.2s ease, padding 0.2s ease;
+  }
+  .faq-item[open] {
+    background: var(--bg-subtle);
+    padding: 4px 20px 18px;
+  }
+  .faq-item summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 54px;
+    padding: 12px 4px;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item__chev {
+    width: 16px;
+    height: 16px;
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  .faq-item[open] .faq-item__chev { transform: rotate(180deg); }
+  .faq-item__ans {
+    margin: 0;
+    padding: 0 4px 0 30px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+  .faq-item__ans code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: rgba(17, 24, 28, 0.06);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
 
-  .foot {
-    border-top: 1px solid var(--line);
-    padding: 1.75rem 0 2.5rem;
+  /* ---------- Bottom Full-Width CTA Card ---------- */
+  .bottom-cta {
+    border-radius: 24px;
+    background: var(--bg-subtle);
+    padding: 96px 24px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .bottom-cta__title {
+    margin: 0;
+    font-size: clamp(32px, 4.2vw, 48px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 72px;
+    border-top: 1px solid var(--border);
+    padding: 56px 0 40px;
+  }
+  .footer__grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    padding-bottom: 48px;
+  }
+  .footer__kicker {
+    margin: 14px 0 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+  .footer__blurb {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--ink-secondary);
+    max-width: 30ch;
+  }
+  .footer__col h4 {
+    margin: 0 0 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .footer__col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink-secondary);
+  }
+  .footer__col a:hover { color: var(--ink); }
+  .footer__bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    font-size: 0.82rem;
-    color: var(--ink-faint);
+    gap: 12px;
+    font-size: 13px;
+    color: var(--ink-secondary);
   }
-  .foot a { text-decoration: none; color: var(--ink-soft); }
-  .foot a:hover { color: var(--ink); }
+  .footer__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #16a34a;
+  }
 
-  /* ---------- lightbox ---------- */
+  /* ---------- Lightbox ---------- */
   .lightbox {
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: rgba(12, 12, 14, 0.92);
+    background: rgba(10, 11, 14, 0.92);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
+    padding: 24px;
   }
   .lightbox.open { display: flex; }
   .lightbox img {
-    max-width: min(92vw, 1500px);
-    max-height: 88vh;
+    max-width: min(94vw, 1520px);
+    max-height: 90vh;
     width: auto;
     height: auto;
-    border-radius: 12px;
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    border-radius: 14px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
   }
   .lightbox__close {
     position: absolute;
-    top: 1.25rem;
-    right: 1.5rem;
+    top: 18px;
+    right: 22px;
     border: 0;
-    background: none;
+    background: rgba(255, 255, 255, 0.12);
     color: #ffffff;
-    font-family: var(--font-mono);
-    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    font-size: 22px;
     cursor: pointer;
-    line-height: 1;
-    padding: 0.35rem 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  /* ---------- responsive ---------- */
-  @media (max-width: 900px) {
-    .pillars { grid-template-columns: 1fr; gap: 1.75rem; }
-    .split, .sync-grid, .origin { grid-template-columns: 1fr; gap: 2.25rem; }
-    .phone-shot--offset { margin-top: 0; }
-    .hero { padding: 3rem 0 2rem; }
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .feature-card { grid-template-columns: 1fr; min-height: auto; }
+    .feature-card__copy { padding: 8px 8px 4px; }
+    .tutorial-card { grid-template-columns: 1fr; padding: 28px; }
+    .bento-grid { grid-template-columns: 1fr; }
+    .cli-banner { grid-template-columns: 1fr; gap: 28px; padding: 32px; }
+    .faq { grid-template-columns: 1fr; gap: 24px; }
+    .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nav__links { display: none; }
   }
-  @media (max-width: 600px) {
-    .topbar__inner { padding: 0.8rem 1rem; }
-    .topnav a:not(.topnav__cta) { display: none; }
-    .wrap { padding: 0 1rem; }
-    .hero { padding: 2.25rem 0 1.5rem; }
-    .hero__title { max-width: none; font-size: 2.45rem; }
-    .stage__frame { border-radius: 12px; }
-    .tabs { width: 100%; border-radius: 14px; justify-content: flex-start; }
-    .tabs button { padding: 0.4rem 0.72rem; font-size: 0.75rem; }
-    .phones { gap: 0.85rem; }
-    .phone-shot img { border-radius: 16px; }
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+    .hero { padding-top: 44px; }
+    .btn-nav-outline, .nav__gh { display: none; }
+    .showcase__frame { border-radius: 16px; }
+    .view-tabs { width: 100%; border-radius: 14px; }
+    .view-tabs button { padding: 6px 11px; font-size: 12.5px; }
+    .feature-card { padding: 16px; border-radius: 18px; }
+    .feature-card__well { padding: 16px; }
+    .pr-mock__phones { grid-template-columns: 1fr; }
+    .tooling { padding: 76px 0; }
+    .bottom-cta { padding: 64px 20px; }
+    .footer__grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar__inner">
-    <div class="crumb">
-      <a href="/">← Faruq</a>
-      <span class="crumb__sep">/</span>
-      <span class="crumb__cur">Takarda</span>
+<header class="nav">
+  <div class="container nav__inner">
+    <div class="nav__left">
+      <a class="brand" href="./" aria-label="Takarda home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 2.5h10M8 2.5v11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Takarda
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="/">← Faruq</a>
+        <a class="nav__link nav__link--active" href="#features">Product</a>
+        <a class="nav__link" href="#workflows">Workflows</a>
+        <a class="nav__link" href="#cli">Watcher CLI</a>
+        <a class="nav__link" href="#faq">FAQ</a>
+      </nav>
     </div>
-    <nav class="topnav" aria-label="Page sections">
-      <a href="#principles">Guarantees</a>
-      <a href="#editorial">How it reads</a>
-      <a href="#sync">Mac &amp; iPhone</a>
-      <a class="topnav__cta" href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">GitHub ↗</a>
-    </nav>
+    <div class="nav__right">
+      <a class="nav__gh" href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        MIT
+      </a>
+      <a class="btn-nav-outline" href="/posts/the-discovery-problem">Read essay</a>
+      <a class="btn-nav-solid" href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">Get Takarda</a>
+    </div>
   </div>
 </header>
 
 <main>
+  <!-- Hero -->
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Takarda · Hausa for paper · macOS &amp; iOS</p>
-      <h1 class="hero__title">Write freely. Let an editor read, <em>never rewrite.</em></h1>
-      <p class="hero__lead">
-        A quiet writing app for Mac and iPhone with a built-in AI editor that leaves anchored margin notes using the Claude Code or Codex already on your Mac — without ever modifying a single word you wrote.
-      </p>
-      <div class="hero__actions">
-        <a class="btn-primary" href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">Get Takarda on GitHub ↗</a>
-        <a class="btn-link" href="/posts/the-discovery-problem">Read the essay shown below</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="stage" aria-label="Product showcase">
-    <div class="wrap">
-      <div class="stage__frame" id="heroFrame" role="button" tabindex="0" aria-label="Open full-size screenshot">
-        <img id="heroImg" src="./assets/hero-mac-dark.webp" alt="Takarda on macOS in dark mode showing The Discovery problem essay with anchored sage and amber margin highlights and editor comments" width="2200" height="1238" />
-      </div>
-      <div class="stage__controls">
-        <div class="tabs" role="tablist" aria-label="Screenshot views">
-          <button type="button" role="tab" aria-selected="true" data-src="./assets/hero-mac-dark.webp" data-alt="Takarda on macOS in dark mode with anchored margin comments">Dark · Comments</button>
-          <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-light.webp" data-alt="Takarda on macOS in light paper mode with anchored margin comments">Light · Comments</button>
-          <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-chat.webp" data-alt="Takarda editor chat with quoted comment context and rendered markdown">Ask the editor</button>
-          <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-and-iphone.webp" data-alt="Takarda running side by side on Mac and iPhone synced on the same essay">Mac + iPhone</button>
-        </div>
-        <p class="stage__caption">
-          Shown with <a href="https://alfaruqstories.substack.com/p/the-discovery-problem" target="_blank" rel="noopener">The Discovery problem</a> · click any screenshot to zoom.
+    <div class="container">
+      <div class="hero__copy">
+        <h1 class="hero__h1">An editor built for writers</h1>
+        <p class="hero__sub">
+          Write freely on Mac and iPhone. Your local Claude Code or Codex reads your draft, leaves anchored margin notes, and never rewrites a single word you wrote.
         </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="principles">
-    <div class="wrap">
-      <p class="section__kicker">Three hard guarantees</p>
-      <h2 class="section__heading">Built so your voice stays yours, even with an AI editor in the room.</h2>
-      <div class="pillars">
-        <article class="pillar">
-          <p class="pillar__num">01</p>
-          <h3>Never touches your words</h3>
-          <p>Before and after every editorial pass, Takarda hashes your Markdown file with SHA-256 and verifies both digests match. Notes live in a companion <code>.editor.json</code> file; prose suggestions are rejected outright.</p>
-        </article>
-        <article class="pillar">
-          <p class="pillar__num">02</p>
-          <h3>Uses the agent already on your Mac</h3>
-          <p>No API keys to paste, no extra billing meter, no cloud proxy. Takarda invokes the local Claude Code or Codex CLI you already sign into, and lets you switch agents with one click.</p>
-        </article>
-        <article class="pillar">
-          <p class="pillar__num">03</p>
-          <h3>Plain Markdown, zero lock-in</h3>
-          <p>Every piece is an ordinary <code>.md</code> file in your shared iCloud Drive folder. Open your archive in Obsidian, Finder, or Git at any moment — nothing is trapped in a proprietary database.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="editorial">
-    <div class="wrap">
-      <p class="section__kicker">How the editor reads</p>
-      <h2 class="section__heading">Margin notes like a sharp human editor, not a rewrite bot.</h2>
-      <div class="split">
-        <div class="notes-list">
-          <div class="note-item note-item--sage">
-            <h3>What’s working <span class="swatch swatch--sage">Sage highlight</span></h3>
-            <p>Every round starts by naming the passages that already carry weight, anchored directly in your draft in soft sage green so you don’t accidentally cut your strongest lines.</p>
-          </div>
-          <div class="note-item note-item--amber">
-            <h3>Anchored critique <span class="swatch swatch--amber">Amber highlight</span></h3>
-            <p>Each note quotes a specific passage and tags its basis — structure, evidence, reader effect, or line — so you know immediately whether a note is a real gap or mere taste.</p>
-          </div>
-          <div class="note-item">
-            <h3>Taken up, Set aside, or Deliberate</h3>
-            <p>Answer any comment in one click. Marking a choice as <em>Deliberate</em> carries forward into future rounds so the editor respects your style instead of repeating itself.</p>
-          </div>
-          <div class="note-item">
-            <h3>Rules for this piece &amp; Ask about this</h3>
-            <p>Pin short per-essay rules at the top of the panel, or click any comment card to bring its exact quote into Chat and argue back before deciding what to change.</p>
-          </div>
+        <div class="hero__actions">
+          <a class="btn-pill-black" href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">Get Takarda on GitHub</a>
+          <button type="button" class="btn-pill-gray" id="copyCloneBtn" data-copy="git clone https://github.com/alfaruqstories/takarda.git">
+            <span>Copy clone command</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
         </div>
-        <div class="shot-pair">
-          <figure class="shot-figure">
-            <img src="./assets/mac-comments-light.webp" alt="Takarda light mode editor with sage and amber inline highlights beside structured margin comments" loading="lazy" width="1920" height="1200" />
-            <figcaption>Click any highlight in the draft or card in the margin to jump straight to the passage.</figcaption>
-          </figure>
-          <figure class="shot-figure">
-            <img src="./assets/mac-chat-light.webp" alt="Takarda chat view with attached comment context chip and formatted markdown reply" loading="lazy" width="1920" height="1200" />
-            <figcaption>Ask about a specific comment in Chat with full context attached and rendered Markdown replies.</figcaption>
-          </figure>
-        </div>
+        <button type="button" class="cmd-pill" id="heroCmdPill" data-copy="open /Applications/Takarda.app --args --watch-once" aria-label="Copy background watcher command">
+          <span class="cmd-pill__prompt">$</span>
+          <span class="cmd-pill__text">takarda --watch-once --agent codex</span>
+          <span class="cmd-pill__icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </span>
+        </button>
       </div>
-    </div>
-  </section>
 
-  <section class="sync-band" id="sync">
-    <div class="wrap">
-      <div class="sync-grid">
-        <div>
-          <p class="section__kicker">Mac &amp; iPhone</p>
-          <h2 class="section__heading">Draft on your phone. Let your Mac run the pass silently.</h2>
-          <p style="margin:0;color:var(--ink-soft);font-size:0.95rem;">
-            Because local AI CLIs run on macOS, Takarda pairs a clean iPhone writing sheet with a silent LaunchAgent watcher on your Mac. You never have to open the Mac app to get feedback.
+      <!-- Full-width silver radial marketing showcase -->
+      <div class="showcase">
+        <div class="showcase__frame" id="heroFrame" role="button" tabindex="0" aria-label="Zoom marketing screenshot">
+          <img id="heroImg" src="./assets/hero-mac-dark.webp" alt="Takarda on macOS in dark mode showing The Discovery problem with anchored sage and amber margin notes" width="2200" height="1238" />
+        </div>
+        <div class="showcase__bar">
+          <div class="view-tabs" role="tablist" aria-label="Switch marketing preview">
+            <button type="button" role="tab" aria-selected="true" data-src="./assets/hero-mac-dark.webp" data-alt="Takarda on macOS in dark mode with anchored margin comments">Dark · Comments</button>
+            <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-light.webp" data-alt="Takarda on macOS in light paper mode with anchored margin comments">Light · Comments</button>
+            <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-chat.webp" data-alt="Takarda chat view with attached comment context and rendered markdown">Ask the editor</button>
+            <button type="button" role="tab" aria-selected="false" data-src="./assets/hero-mac-and-iphone.webp" data-alt="Takarda running side by side on Mac and iPhone synced on The Discovery problem">Mac + iPhone</button>
+          </div>
+          <p class="showcase__credit">
+            Essay shown: <a href="https://alfaruqstories.substack.com/p/the-discovery-problem" target="_blank" rel="noopener">The Discovery problem</a> · click any screenshot to zoom.
           </p>
-          <ol class="steps">
-            <li><span class="steps__num">01</span><span><strong>Write on iPhone</strong> in the same distraction-free canvas and tap <em>Ready for second read</em>.</span></li>
-            <li><span class="steps__num">02</span><span><strong>Sync via iCloud Drive</strong> through your shared <code>Takarda</code> folder — built behind a CloudKit-ready storage layer.</span></li>
-            <li><span class="steps__num">03</span><span><strong>Read back on either device</strong> once your Mac’s background watcher finishes the pass and writes the margin notes.</span></li>
-          </ol>
-        </div>
-        <div class="phones">
-          <figure class="phone-shot">
-            <img src="./assets/iphone-writing.webp" alt="Takarda iPhone app showing clean full-screen writing view of The Discovery problem" loading="lazy" width="900" height="1952" />
-            <figcaption>Distraction-free drafting</figcaption>
-          </figure>
-          <figure class="phone-shot phone-shot--offset">
-            <img src="./assets/iphone-comments.webp" alt="Takarda iPhone app showing anchored sage highlight and native bottom comments sheet" loading="lazy" width="900" height="1952" />
-            <figcaption>Synced margin comments</figcaption>
-          </figure>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="origin">
-      <div>
-        <p class="section__kicker">Origin &amp; credits</p>
-        <h2 class="section__heading" style="margin-bottom:1.1rem;">Started from Freewrite, rebuilt for honest editing.</h2>
-        <p>
-          Takarda began in September 2025 as a personal fork of <a href="https://github.com/farzaa/freewrite" target="_blank" rel="noopener">Freewrite</a> by Farza Majeed (MIT licence). The goal was simple: keep the calm, zero-chrome timer and blank page, bring it to iPhone, and add an editorial margin that challenges your thinking without ever rewriting your sentences.
-        </p>
-        <p>
-          Named <em>Takarda</em> — Hausa for paper — and written in native SwiftUI for macOS and iOS.
-        </p>
-      </div>
-      <dl class="origin__meta">
-        <div class="meta-row"><dt>Platforms</dt><dd>macOS &amp; iOS (SwiftUI)</dd></div>
-        <div class="meta-row"><dt>Local editors</dt><dd>Claude Code · Codex</dd></div>
-        <div class="meta-row"><dt>Format</dt><dd>Plain Markdown + JSON sidecar</dd></div>
-        <div class="meta-row"><dt>Source</dt><dd><a href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">alfaruqstories/takarda</a></dd></div>
-        <div class="meta-row"><dt>Licence</dt><dd>MIT (built on Freewrite)</dd></div>
-      </dl>
-    </div>
+  <!-- Section Lead-In + 3 Stacked Split Feature Cards -->
+  <section id="features">
+    <div class="container">
+      <h2 class="lead-heading">Close the loop between drafting and revision</h2>
 
-    <footer class="foot">
-      <span>Built by <a href="/">Faruq Akinwunmi</a></span>
-      <span><a href="https://alfaruqstories.substack.com" target="_blank" rel="noopener">Substack</a> · <a href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">GitHub</a> · <a href="/">All projects</a></span>
-    </footer>
+      <div class="feature-stack">
+        <!-- Card 1 -->
+        <article class="feature-card">
+          <div class="feature-card__copy">
+            <h3 class="feature-card__title">Anchored margin notes</h3>
+            <p class="feature-card__body">
+              Every round starts by highlighting what already carries weight in sage green, then anchors critiques word-for-word in warm amber. Click any note to jump straight to the passage, or answer it as Taken up, Set aside, or Deliberate.
+            </p>
+          </div>
+          <div class="feature-card__well">
+            <img class="well-shot" src="./assets/mac-comments-light.webp" alt="Takarda light mode editor with sage What's working highlight and amber anchored margin comments" loading="lazy" width="1920" height="1200" />
+          </div>
+        </article>
+
+        <!-- Card 2 (Expo dual-device comparison style) -->
+        <article class="feature-card">
+          <div class="feature-card__copy">
+            <h3 class="feature-card__title">Draft on iPhone, read on Mac</h3>
+            <p class="feature-card__body">
+              Write anywhere on your iPhone in the same distraction-free canvas and tap Ready for second read. Your Mac’s silent LaunchAgent watcher picks up the file over iCloud Drive, runs your local agent, and syncs the margin notes straight back.
+            </p>
+          </div>
+          <div class="feature-card__well">
+            <div class="pr-mock">
+              <div class="pr-mock__head">
+                <span class="pr-mock__badge">● Synced via iCloud Drive</span>
+                <span class="pr-mock__meta">The Discovery problem.md · Round 1</span>
+              </div>
+              <div class="pr-mock__phones">
+                <div class="pr-mock__col">
+                  <p class="pr-mock__label">iPhone · Drafting view</p>
+                  <img class="pr-mock__phone" src="./assets/iphone-writing.webp" alt="Takarda on iPhone showing clean full-screen draft of The Discovery problem" loading="lazy" width="900" height="1952" />
+                </div>
+                <div class="pr-mock__col">
+                  <p class="pr-mock__label">iPhone · Synced margin notes</p>
+                  <img class="pr-mock__phone" src="./assets/iphone-comments.webp" alt="Takarda on iPhone showing anchored sage highlight and native comments sheet" loading="lazy" width="900" height="1952" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 (Expo dark terminal style) -->
+        <article class="feature-card">
+          <div class="feature-card__copy">
+            <h3 class="feature-card__title">Your words stay untouched</h3>
+            <p class="feature-card__body">
+              Before and after every editorial pass, Takarda hashes your Markdown file with SHA-256 and verifies both digests match. Notes live beside your draft in a companion <code>.editor.json</code> sidecar, and rewrite suggestions are dropped automatically.
+            </p>
+          </div>
+          <div class="feature-card__well">
+            <div class="term-mock" role="region" aria-label="Sample SHA-256 verification log">
+              <div class="term-mock__bar">
+                <div class="term-mock__dots"><span></span><span></span><span></span></div>
+                <span class="term-mock__title">takarda-watcher — zsh</span>
+                <span style="width:45px"></span>
+              </div>
+              <div class="term-mock__body">
+                <div><span class="t-dim">$</span> <span class="t-white">Takarda --watch-once --agent codex</span></div>
+                <div class="t-dim">Scanning ~/Library/Mobile Documents/.../Takarda</div>
+                <div><span class="t-blue">→</span> Found 1 ready entry: <span class="t-white">The Discovery problem.md</span></div>
+                <div><span class="t-dim">  sha256 before:</span> 8f4c1a9e…20d7</div>
+                <div><span class="t-dim">  local agent:</span>   codex CLI (no API key required)</div>
+                <div><span class="t-green">✓</span> Anchored <span class="t-white">1 working</span> + <span class="t-amber">2 critique</span> notes to <span class="t-white">.editor.json</span></div>
+                <div><span class="t-green">✓</span> <span class="t-dim">sha256 after:</span>  8f4c1a9e…20d7 <span class="t-green">(0 words modified)</span></div>
+                <div class="t-dim">Done in 14.2s · synced back to iPhone.</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tooling Pill Cloud -->
+  <section class="tooling" aria-label="Supported tools">
+    <div class="container">
+      <p class="tooling__eyebrow">Bring your own writing stack</p>
+      <div class="pill-cloud">
+        <span class="tool-pill">Claude Code</span>
+        <span class="tool-pill">Codex</span>
+        <span class="tool-pill">Markdown</span>
+        <span class="tool-pill">iCloud Drive</span>
+        <span class="tool-pill">Obsidian</span>
+        <span class="tool-pill">Substack</span>
+        <span class="tool-pill">Git</span>
+        <span class="tool-pill">SwiftUI</span>
+        <span class="tool-pill">macOS</span>
+        <span class="tool-pill">iOS</span>
+        <span class="tool-pill">LaunchAgent</span>
+        <span class="tool-pill">SHA-256 Verified</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Split Spotlight Card (Expo Tutorial card pattern) -->
+  <section>
+    <div class="container">
+      <div class="tutorial-card">
+        <div class="tutorial-card__copy">
+          <div>
+            <h2 class="tutorial-card__title">Push back on any note in context</h2>
+            <p class="tutorial-card__body">
+              Click Ask about this on any comment card to pull its exact quoted passage into Chat. Argue your framing, pin piece-specific rules at the top of the panel, and decide for yourself what deserves a revision.
+            </p>
+          </div>
+          <a class="btn-pill-sm" href="/posts/the-discovery-problem">Read the essay shown ↗</a>
+        </div>
+        <div class="tutorial-card__media">
+          <img src="./assets/mac-chat-light.webp" alt="Takarda Ask about this chat panel with quoted comment chip and formatted markdown reply" loading="lazy" width="1920" height="1200" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Column Bento Grid -->
+  <section class="bento-section" id="workflows">
+    <div class="container">
+      <h2 class="bento-section__title">Unlock honest editorial loops without leaving the page</h2>
+      <div class="bento-grid">
+        <article class="bento-card">
+          <svg class="bento-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <div>
+            <h3 class="bento-card__title">Distraction-free first draft</h3>
+            <p class="bento-card__body">Open straight to paper with a quiet 15-minute sprint timer, optional backspace lock, light and dark themes, and zero formatting chrome until you ask for a read.</p>
+            <a class="text-link" href="#heroFrame" data-jump-tab="0">See dark mode</a>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <svg class="bento-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <div>
+            <h3 class="bento-card__title">Round-by-round memory</h3>
+            <p class="bento-card__body">Mark notes Taken up, Set aside, or This is deliberate. Deliberate choices and per-piece rules carry into Round 2 so your editor sharpens instead of nagging.</p>
+            <a class="text-link" href="#heroFrame" data-jump-tab="1">See light mode</a>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <svg class="bento-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <div>
+            <h3 class="bento-card__title">Local agents, zero API keys</h3>
+            <p class="bento-card__body">Runs directly against the Claude Code or Codex CLI already signed in on your Mac. Switch editors in one click with no cloud wrapper and no second bill.</p>
+            <a class="text-link" href="#heroFrame" data-jump-tab="3">See Mac + iPhone</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inverted Solid Black CLI Banner -->
+  <section id="cli">
+    <div class="container">
+      <div class="cli-banner">
+        <div>
+          <h2 class="cli-banner__title">One command to watch your folder</h2>
+          <p class="cli-banner__sub">Run Takarda headlessly via macOS LaunchAgent so drafts marked ready on your iPhone come back annotated before you even open your laptop.</p>
+          <a class="btn-pill-white" href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">View source on GitHub</a>
+        </div>
+        <div class="cli-box">
+          <div class="cli-box__top">
+            <span class="cli-box__label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              Terminal
+            </span>
+            <button type="button" class="cli-box__copy" id="cliCopyBtn" data-copy="/Applications/Takarda.app/Contents/MacOS/Takarda --watch-once" aria-label="Copy watcher command">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <div class="cli-box__cmd">
+            <span class="c-dash">- $</span> <span class="c-cmd">Takarda</span> <span class="c-flag">--watch-once</span> --agent codex
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2-Column Split FAQ Accordion -->
+  <section id="faq">
+    <div class="container">
+      <div class="faq">
+        <h2 class="faq__title">Frequently Asked Questions</h2>
+        <div class="faq__list">
+          <details class="faq-item" open>
+            <summary>
+              <svg class="faq-item__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              Does Takarda ever edit or rewrite my Markdown files?
+            </summary>
+            <p class="faq-item__ans">
+              Never. Takarda computes a SHA-256 digest of your <code>.md</code> file before and after every editorial pass and fails the run if a single byte changed. All comments, rounds, and chat history live separately in a companion <code>.editor.json</code> file.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <svg class="faq-item__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              Do I need an Anthropic or OpenAI API key?
+            </summary>
+            <p class="faq-item__ans">
+              No. Takarda invokes the local <code>claude</code> (Claude Code) or <code>codex</code> CLI already installed and authenticated on your Mac. You keep your existing subscription and pay zero extra per-token fees.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <svg class="faq-item__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              How does Mac and iPhone syncing work?
+            </summary>
+            <p class="faq-item__ans">
+              Both apps point at the same shared <code>Takarda</code> folder in iCloud Drive through a coordinated <code>WritingStore</code> layer (designed so CloudKit can drop in later without changing your file format). Edits and margin notes sync automatically in both directions.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <svg class="faq-item__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              Can I trigger an editorial pass from my iPhone?
+            </summary>
+            <p class="faq-item__ans">
+              Yes. Tap <em>Ready for second read</em> on your iPhone to mark the entry ready. A lightweight macOS <code>LaunchAgent</code> runs <code>Takarda --watch-once</code> in the background on your Mac, completes the pass without opening a window, and syncs the notes back to your phone.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <svg class="faq-item__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              Where are my essays stored, and can I open them in Obsidian or Git?
+            </summary>
+            <p class="faq-item__ans">
+              Every entry is a plain UTF-8 Markdown file inside your chosen folder. Nothing is locked in a database — you can version your folder with Git, browse it in Finder, or open it directly alongside your Obsidian vault.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <svg class="faq-item__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              What does Takarda mean, and how does it relate to Freewrite?
+            </summary>
+            <p class="faq-item__ans">
+              <em>Takarda</em> is Hausa for paper. The app started in September 2025 as a personal fork of Farza Majeed’s open-source Freewrite (MIT licence), then grew into a universal macOS and iOS SwiftUI app with anchored margin comments, per-piece rules, and local-agent editing.
+            </p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Full-Width CTA Card -->
+  <section>
+    <div class="container">
+      <div class="bottom-cta">
+        <h2 class="bottom-cta__title">Put an honest editor beside your page</h2>
+        <a class="btn-pill-black" href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">Get started with Takarda →</a>
+      </div>
+    </div>
   </section>
 </main>
 
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="./">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 2.5h10M8 2.5v11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          Takarda
+        </a>
+        <p class="footer__kicker">Essays &amp; Notes</p>
+        <p class="footer__blurb">Read essays drafted and revised with Takarda on Substack.</p>
+        <a class="btn-nav-solid" href="https://alfaruqstories.substack.com" target="_blank" rel="noopener">Read on Substack</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Anchored margin notes</a></li>
+          <li><a href="#workflows">Editorial workflows</a></li>
+          <li><a href="#cli">Background watcher</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Writing</h4>
+        <ul>
+          <li><a href="/posts/the-discovery-problem">The Discovery problem</a></li>
+          <li><a href="https://alfaruqstories.substack.com" target="_blank" rel="noopener">Substack archive</a></li>
+          <li><a href="/posts">All essays</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://github.com/alfaruqstories/takarda" target="_blank" rel="noopener">GitHub repository</a></li>
+          <li><a href="https://github.com/farzaa/freewrite" target="_blank" rel="noopener">Built on Freewrite (MIT)</a></li>
+          <li><a href="/">Faruq’s portfolio</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Faruq Akinwunmi · MIT Licence</span>
+      <span class="footer__status"><span class="status-dot" aria-hidden="true"></span> Local-first · Mac &amp; iPhone</span>
+    </div>
+  </div>
+</footer>
+
 <div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox__close" id="lbClose" aria-label="Close full-size image">×</button>
+  <button type="button" class="lightbox__close" id="lbClose" aria-label="Close full-size image">×</button>
   <img id="lbImg" alt="" />
 </div>
 
@@ -711,27 +1369,56 @@
 (function () {
   const heroImg = document.getElementById("heroImg");
   const heroFrame = document.getElementById("heroFrame");
-  const tabs = document.querySelectorAll(".tabs button");
+  const tabs = [...document.querySelectorAll(".view-tabs button")];
   const lightbox = document.getElementById("lightbox");
   const lbImg = document.getElementById("lbImg");
   const lbClose = document.getElementById("lbClose");
 
-  tabs.forEach(btn => {
-    btn.addEventListener("click", () => {
-      tabs.forEach(b => b.setAttribute("aria-selected", "false"));
-      btn.setAttribute("aria-selected", "true");
-      heroImg.style.opacity = "0.35";
-      const nextSrc = btn.dataset.src;
-      const nextAlt = btn.dataset.alt || "";
-      const loader = new Image();
-      loader.onload = () => {
-        heroImg.src = nextSrc;
-        heroImg.alt = nextAlt;
-        heroImg.style.opacity = "1";
-      };
-      loader.src = nextSrc;
+  function selectTab(index) {
+    const btn = tabs[index];
+    if (!btn) return;
+    tabs.forEach(b => b.setAttribute("aria-selected", "false"));
+    btn.setAttribute("aria-selected", "true");
+    heroImg.style.opacity = "0.35";
+    const loader = new Image();
+    loader.onload = () => {
+      heroImg.src = btn.dataset.src;
+      heroImg.alt = btn.dataset.alt || "";
+      heroImg.style.opacity = "1";
+    };
+    loader.src = btn.dataset.src;
+  }
+
+  tabs.forEach((btn, i) => btn.addEventListener("click", () => selectTab(i)));
+
+  document.querySelectorAll("[data-jump-tab]").forEach(link => {
+    link.addEventListener("click", () => {
+      const idx = parseInt(link.dataset.jumpTab, 10);
+      if (!Number.isNaN(idx)) selectTab(idx);
     });
   });
+
+  function wireCopy(btn, labelSelector) {
+    if (!btn) return;
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copy;
+      try { await navigator.clipboard.writeText(text); } catch (_) {}
+      const target = labelSelector ? btn.querySelector(labelSelector) : null;
+      if (target) {
+        const orig = target.textContent;
+        target.textContent = "Copied ✓";
+        setTimeout(() => { target.textContent = orig; }, 1600);
+      } else {
+        const orig = btn.innerHTML;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.innerHTML = orig; }, 1600);
+      }
+    });
+  }
+
+  wireCopy(document.getElementById("copyCloneBtn"), "span");
+  wireCopy(document.getElementById("heroCmdPill"), ".cmd-pill__text");
+  wireCopy(document.getElementById("cliCopyBtn"), null);
 
   function openLightbox(src, alt) {
     lbImg.src = src;
@@ -751,7 +1438,7 @@
       openLightbox(heroImg.src, heroImg.alt);
     }
   });
-  document.querySelectorAll(".shot-figure img, .phone-shot img").forEach(img => {
+  document.querySelectorAll(".well-shot, .pr-mock__phone, .tutorial-card__media img").forEach(img => {
     img.addEventListener("click", () => openLightbox(img.src, img.alt));
   });
   lbClose.addEventListener("click", closeLightbox);
