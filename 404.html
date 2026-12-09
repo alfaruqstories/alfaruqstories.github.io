@@ -453,6 +453,11 @@
 
   /* Fey — receipt lines */
   .p10__art--fey{width:72%}
+  .p10__art--takarda{width:58%}
+  .p10__sheet{width:100%;background:rgba(255,255,255,.94);border-radius:3px;padding:7px 8px;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+  .p10__sheetline{height:2.5px;border-radius:2px;background:rgba(17,17,17,.35);width:100%}
+  .p10__sheetline--sage{background:rgba(46,125,83,.45);width:82%}
+  .p10__sheetline--amber{background:rgba(217,154,43,.58);width:68%}
   .p10__po{width:100%;display:flex;flex-direction:column;gap:5px;padding:.3rem;position:relative}
   .p10__line{height:2px;background:rgba(255,255,255,.75);border-radius:1px;width:100%}
   .p10__ok{position:absolute;right:-.2rem;bottom:-.2rem;border:1.5px solid #fff;color:#fff;font-family:var(--font-mono);font-size:.44rem;letter-spacing:.1em;padding:.12rem .24rem;border-radius:2px;transform:rotate(-8deg);background:rgba(0,0,0,.25)}
@@ -535,22 +540,21 @@
   .p10__wake::after{content:"";position:absolute;top:.14rem;left:.6rem;right:.6rem;height:2px;background:rgba(255,255,255,.35)}
 
 
-  /* ============ V13 — BOLD BORDERS, BIG ART, MANUAL SCROLL ============ */
+  /* ============ V13 — STAMPSTACK 3D COVERFLOW FAN (lottabydesign/stampstack, MIT) ============ */
   #postcards13{max-width:none;width:100%;margin-left:0}
-  .pcards13{overflow:visible;width:100%;cursor:grab;perspective:1200px}
+  .pcards13{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:24rem;overflow:visible;cursor:grab;user-select:none;touch-action:pan-y;perspective:1200px}
   .pcards13.dragging{cursor:grabbing}
   .pcards13.dragging .p13__inner{transform:none !important;transition:none}
-  .p13__track{display:flex;gap:1.1rem;width:max-content;padding:1.8rem .5rem 1rem;animation:p10marquee 60s linear infinite}
-  .pcards13:hover .p13__track,.pcards13.paused .p13__track{animation-play-state:paused}
-  .p13{perspective:900px;width:15rem;flex-shrink:0;aspect-ratio:3/4;cursor:pointer;outline:none;will-change:transform}
-  .p13__inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.25,.7,.25,1)}
-  .p13:hover .p13__inner,.p13:focus-visible .p13__inner{transform:rotateY(180deg)}
+  .p13__track{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;transform-style:preserve-3d}
+  .p13{position:absolute;perspective:900px;width:15.5rem;aspect-ratio:277.508/316.88;cursor:pointer;outline:none;will-change:transform,opacity;transform-style:preserve-3d}
+  .p13__inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.25,.7,.25,1)}
+  .p13.is-focused:hover .p13__inner,.p13.is-focused:focus-visible .p13__inner{transform:rotateY(180deg)}
   .p13__front,.p13__back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:8px}
   .p13__front{transform:rotateY(0deg)}
   /* back = text only, no art, no stamp chrome */
-  .p13__back{transform:rotateY(180deg);background:var(--paper-strong);padding:1.15rem;display:flex;flex-direction:column;justify-content:space-between}
-  .p13:hover .p13__front,.p13:focus-visible .p13__front{visibility:hidden}
-  .p13:hover .p13__back,.p13:focus-visible .p13__back{visibility:visible}
+  .p13__back{transform:rotateY(180deg);background:var(--paper-strong);padding:1.15rem;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 16px 38px rgba(17,17,17,.14)}
+  .p13.is-focused:hover .p13__front,.p13.is-focused:focus-visible .p13__front{visibility:hidden}
+  .p13.is-focused:hover .p13__back,.p13.is-focused:focus-visible .p13__back{visibility:visible}
   .p13__stamp{position:relative;width:100%;height:100%;border:3px solid rgba(255,255,255,.95);border-radius:7px;background:var(--paper);overflow:hidden}
   .p13__border{position:absolute;inset:0;pointer-events:none;z-index:5;border-radius:7px}
   .p13__country{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.3em;text-transform:uppercase;color:#fff;position:absolute;top:.75rem;left:0;right:0;text-align:center;z-index:3}
@@ -1157,6 +1161,38 @@
           </div>
         </div>
       </article>
+      <article class="p13" tabindex="0" data-href="/takarda/">
+        <div class="p13__inner">
+          <div class="p13__front">
+            <div class="p13__stamp p13__stamp--b-scallop" style="--paper:#1c1c1e">
+              <div class="p13__border"></div>
+              <span class="p13__country">MAC &amp; IOS</span>
+              <div class="p13__art p10__art--takarda">
+                <div class="p10__sheet">
+                  <div class="p10__sheetline" style="width:52%"></div>
+                  <div class="p10__sheetline"></div>
+                  <div class="p10__sheetline p10__sheetline--sage"></div>
+                  <div class="p10__sheetline" style="width:92%"></div>
+                  <div class="p10__sheetline p10__sheetline--amber"></div>
+                </div>
+              </div>
+              <span class="p13__year">2026</span>
+              <span class="p13__issue">Takarda</span>
+            </div>
+          </div>
+          <div class="p13__back">
+            <div>
+              <span class="pcard__kicker">no.13 · PERSONAL</span>
+              <h3 class="pcard__title">Takarda</h3>
+              <p class="pcard__sum">Quiet Mac &amp; iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose.</p>
+            </div>
+            <div>
+              <p class="pcard__meta"><span>writing · swiftui</span><span>2026 · live</span></p>
+              <span class="pcard__go">open landing page ↗</span>
+            </div>
+          </div>
+        </div>
+      </article>
 
     </div>
   </section>
@@ -1193,7 +1229,7 @@
 </div>
 
 <script>
-  window.FARUQ_PROJECTS = [{"slug":"fey","name":"Fey","summary":"Always-on desktop procurement agent: monitors stock, sources suppliers, drafts purchase orders across ERPs.","body":"Always-on desktop procurement agent: monitors stock, sources suppliers, drafts purchase orders across ERPs."},{"slug":"symphonyrx","name":"SymphonyRx","summary":"Multimodal onboarding and LLM orchestration: converts CSV, PDF and handwritten pharmacy data into inventory schema. 1 week → 10 minutes.","body":"Multimodal onboarding and LLM orchestration: converts CSV, PDF and handwritten pharmacy data into inventory schema. 1 week → 10 minutes."},{"slug":"rxlink","name":"RxLink","summary":"Prescription link and routing layer: connects prescriber to pharmacy to patient refill.","body":"Prescription link and routing layer: connects prescriber to pharmacy to patient refill."},{"slug":"coreos","name":"CoreOS","summary":"Internal operations platform. Reduced average order handle time from 3 hours to 37 minutes.","body":"Internal operations platform. Reduced average order handle time from 3 hours to 37 minutes."},{"slug":"dispensaryos","name":"DispensaryOS","summary":"Pharmacy POS, inventory and operating system — live across 1,000+ pharmacies in Nigeria.","body":"Pharmacy POS, inventory and operating system — live across 1,000+ pharmacies in Nigeria."},{"slug":"policy-vault","name":"Policy Vault","summary":"RAG-powered research tool over 9,000+ African policy documents. Query, compare, synthesise with natural language.","body":"RAG-powered research tool over 9,000+ African policy documents. Query, compare, synthesise with natural language."},{"slug":"dbmanager","name":"DBManager","summary":"Premium desktop database manager: 50+ databases, SSH tunnels, AI queries. Open source.","body":"Premium desktop database manager: 50+ databases, SSH tunnels, AI queries. Open source."},{"slug":"brainbridge","name":"BrainBridge","summary":"Generate portable Markdown artifacts from Obsidian vaults — carry your notes between agents.","body":"Generate portable Markdown artifacts from Obsidian vaults — carry your notes between agents."},{"slug":"how-we-cared","name":"How we cared","summary":"Famasi's 2025 annual recap — how we cared for individuals, providers and pharmacies.","body":"Famasi's 2025 annual recap — how we cared for individuals, providers and pharmacies."},{"slug":"git-steward","name":"git-steward","summary":"Local-first git worktree hygiene: scan, dashboard, checkpoint, serve. Never lose local work.","body":"Local-first git worktree hygiene: scan, dashboard, checkpoint, serve. Never lose local work."},{"slug":"mcp-ferry","name":"mcp ferry","summary":"One local gateway that aggregates every agent MCP server — one login, shared across all coding agents.","body":"One local gateway that aggregates every agent MCP server — one login, shared across all coding agents."},{"slug":"agentindex","name":"AgentIndex","summary":"A long list directory of all agent products and tools to collaborate with LLMs.","body":"A long list directory of all agent products and tools to collaborate with LLMs."}];
+  window.FARUQ_PROJECTS = [{"slug":"fey","name":"Fey","summary":"Always-on desktop procurement agent: monitors stock, sources suppliers, drafts purchase orders across ERPs.","body":"Always-on desktop procurement agent: monitors stock, sources suppliers, drafts purchase orders across ERPs."},{"slug":"symphonyrx","name":"SymphonyRx","summary":"Multimodal onboarding and LLM orchestration: converts CSV, PDF and handwritten pharmacy data into inventory schema. 1 week → 10 minutes.","body":"Multimodal onboarding and LLM orchestration: converts CSV, PDF and handwritten pharmacy data into inventory schema. 1 week → 10 minutes."},{"slug":"rxlink","name":"RxLink","summary":"Prescription link and routing layer: connects prescriber to pharmacy to patient refill.","body":"Prescription link and routing layer: connects prescriber to pharmacy to patient refill."},{"slug":"coreos","name":"CoreOS","summary":"Internal operations platform. Reduced average order handle time from 3 hours to 37 minutes.","body":"Internal operations platform. Reduced average order handle time from 3 hours to 37 minutes."},{"slug":"dispensaryos","name":"DispensaryOS","summary":"Pharmacy POS, inventory and operating system — live across 1,000+ pharmacies in Nigeria.","body":"Pharmacy POS, inventory and operating system — live across 1,000+ pharmacies in Nigeria."},{"slug":"policy-vault","name":"Policy Vault","summary":"RAG-powered research tool over 9,000+ African policy documents. Query, compare, synthesise with natural language.","body":"RAG-powered research tool over 9,000+ African policy documents. Query, compare, synthesise with natural language."},{"slug":"dbmanager","name":"DBManager","summary":"Premium desktop database manager: 50+ databases, SSH tunnels, AI queries. Open source.","body":"Premium desktop database manager: 50+ databases, SSH tunnels, AI queries. Open source."},{"slug":"brainbridge","name":"BrainBridge","summary":"Generate portable Markdown artifacts from Obsidian vaults — carry your notes between agents.","body":"Generate portable Markdown artifacts from Obsidian vaults — carry your notes between agents."},{"slug":"how-we-cared","name":"How we cared","summary":"Famasi's 2025 annual recap — how we cared for individuals, providers and pharmacies.","body":"Famasi's 2025 annual recap — how we cared for individuals, providers and pharmacies."},{"slug":"git-steward","name":"git-steward","summary":"Local-first git worktree hygiene: scan, dashboard, checkpoint, serve. Never lose local work.","body":"Local-first git worktree hygiene: scan, dashboard, checkpoint, serve. Never lose local work."},{"slug":"mcp-ferry","name":"mcp ferry","summary":"One local gateway that aggregates every agent MCP server — one login, shared across all coding agents.","body":"One local gateway that aggregates every agent MCP server — one login, shared across all coding agents."},{"slug":"agentindex","name":"AgentIndex","summary":"A long list directory of all agent products and tools to collaborate with LLMs.","body":"A long list directory of all agent products and tools to collaborate with LLMs."},{"slug":"takarda","name":"Takarda","href":"/takarda/","summary":"Quiet Mac & iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose.","body":"Quiet Mac & iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose."}];
   window.FARUQ_PROFILE = "Co-founder and Head of Product at Famasi Africa, building pharmacy infrastructure for Nigeria and emerging markets.\n\nI work across product, growth, operations, and AI product development to turn fragmented pharmacy workflows into usable software, networks, and tools.";
   window.FARUQ_PHOTOS = [{"url":"/photos/ig-608844231.jpg","alt":""},{"url":"/photos/ig-610768087.jpg","alt":""},{"url":"/photos/ig-617527867.jpg","alt":""},{"url":"/photos/ig-621600302.jpg","alt":""},{"url":"/photos/ig-624514987.jpg","alt":""},{"url":"/photos/ig-625129129.jpg","alt":""},{"url":"/photos/ig-625210636.jpg","alt":""},{"url":"/photos/ig-626762427.jpg","alt":""},{"url":"/photos/ig-627550682.jpg","alt":""},{"url":"/photos/ig-629176585.jpg","alt":""},{"url":"/photos/ig-632844679.jpg","alt":""},{"url":"/photos/ig-672967434.jpg","alt":""}];
   const MOOD_TTL = 30 * 60 * 1000;
@@ -1243,100 +1279,160 @@
   document.querySelectorAll(".mood-toggle").forEach(b => b.addEventListener("click", openPopup));
 
   let localPosts = [];
-  // stamp carousel — duplicate set for a seamless -50% loop
-  [".p10__track", ".p11__track", ".p12__track", ".p13__track"].forEach(sel => {
-    const t = document.querySelector(sel);
-    if (t) [...t.children].forEach(c => t.appendChild(c.cloneNode(true)));
-  });
 
-  // v13 — seek the marquee animation directly (no scroll container); pause while reading
-  (function () {
+  // StampStack 3D coverflow fan (adapted from lottabydesign/stampstack, MIT)
+  window.STAMP_FAN = (function () {
     const sc = document.getElementById("p13-scroll");
-    if (!sc) return;
-    const track = sc.querySelector(".p13__track");
-    const anim = track && track.getAnimations().find(a => a.animationName === "p10marquee");
-    if (!anim) return;
-    const duration = anim.effect.getTiming().duration;
-    const trackW = track.getBoundingClientRect().width;
-    const msPerPx = duration / (trackW / 2);
-    let down = false, startX = 0, startTime = 0;
+    if (!sc) return null;
+    const cards = [...sc.querySelectorAll(".p13")];
+    const n = cards.length;
+    if (!n) return null;
+
+    const FAN_STOPS = [
+      { tx: 0,   tz: 60,   ry: 0,   sc: 1,    op: 1    },
+      { tx: 270, tz: 0,    ry: -30, sc: 0.9,  op: 1    },
+      { tx: 460, tz: -40,  ry: -48, sc: 0.78, op: 0.72 },
+      { tx: 580, tz: -80,  ry: -58, sc: 0.68, op: 0.45 },
+      { tx: 660, tz: -110, ry: -64, sc: 0.58, op: 0.24 },
+      { tx: 720, tz: -130, ry: -68, sc: 0.50, op: 0.10 },
+      { tx: 760, tz: -145, ry: -71, sc: 0.44, op: 0    },
+    ];
+    const CARD_STEP = FAN_STOPS[1].tx;
+    const BASELINE_Y = -12;
+
+    const posFromOffset = off => {
+      const abs = Math.abs(off);
+      const sign = off < 0 ? -1 : off > 0 ? 1 : 0;
+      const lo = Math.floor(abs);
+      const hi = Math.min(lo + 1, FAN_STOPS.length - 1);
+      const t = Math.min(1, abs - lo);
+      const a = FAN_STOPS[Math.min(lo, FAN_STOPS.length - 1)];
+      const b = FAN_STOPS[hi];
+      const lerp = (x, y) => x + (y - x) * t;
+      return {
+        tx: sign * lerp(a.tx, b.tx),
+        tz: lerp(a.tz, b.tz),
+        ry: sign * lerp(a.ry, b.ry),
+        sc: lerp(a.sc, b.sc),
+        op: lerp(a.op, b.op),
+      };
+    };
+
+    // Start focused on Takarda (last card) with circular neighbor fan on both sides
+    const takardaIdx = cards.findIndex(c => c.dataset.href === "/takarda/");
+    let focusIndex = takardaIdx >= 0 ? takardaIdx : 0;
+    let dragDx = 0;
+    let isDragging = false;
+    let drag = null;
+    let suppressClick = false;
+    let wheelAccum = 0;
+    let wheelTimer = null;
+
+    const wrapOffset = (index, center) => {
+      let off = index - center;
+      while (off > n / 2) off -= n;
+      while (off < -n / 2) off += n;
+      return off;
+    };
+
+    const render = () => {
+      const spreadScale = Math.min(1, Math.max(0.55, sc.clientWidth / 1080));
+      const fracCenter = focusIndex - dragDx / (CARD_STEP * spreadScale);
+      cards.forEach((card, i) => {
+        const off = wrapOffset(i, fracCenter);
+        const abs = Math.abs(off);
+        const p = posFromOffset(off);
+        const focused = !isDragging && Math.abs(wrapOffset(i, focusIndex)) < 0.01;
+        card.classList.toggle("is-focused", focused);
+        card.style.transition = isDragging
+          ? "none"
+          : "transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94)";
+        card.style.transform = `translateY(${BASELINE_Y}px) translateX(${(p.tx * spreadScale).toFixed(1)}px) translateZ(${p.tz.toFixed(1)}px) rotateY(${p.ry.toFixed(1)}deg) scale(${p.sc.toFixed(3)})`;
+        card.style.opacity = p.op.toFixed(3);
+        card.style.zIndex = String(n - Math.round(abs));
+        card.style.pointerEvents = p.op > 0.1 ? "auto" : "none";
+      });
+    };
+
+    const setFocus = next => {
+      focusIndex = ((next % n) + n) % n;
+      render();
+    };
 
     sc.addEventListener("pointerdown", e => {
-      down = true; startX = e.clientX; startTime = anim.currentTime;
-      sc.classList.add("paused", "dragging");
-      try { sc.setPointerCapture(e.pointerId); } catch (err) { /* WKWebView quirk */ }
+      drag = { startX: e.clientX, startTime: Date.now(), moved: false };
+      suppressClick = false;
     });
 
-    // window fallback so drags never die if capture fails
     window.addEventListener("pointermove", e => {
-      if (!down) return;
-      const dx = e.clientX - startX;
-      anim.currentTime = startTime - dx * msPerPx;
-    });
-    ["pointerup", "pointercancel"].forEach(ev => {
-      window.addEventListener(ev, () => { down = false; sc.classList.remove("dragging"); });
+      if (!drag) return;
+      const dx = e.clientX - drag.startX;
+      if (!drag.moved) {
+        if (Math.abs(dx) <= 6) return;
+        drag.moved = true;
+        isDragging = true;
+        sc.classList.add("dragging");
+      }
+      dragDx = dx;
+      render();
     });
 
-    sc.addEventListener("wheel", e => {
-      sc.classList.add("paused");
-      const dx = e.deltaX || e.deltaY;
-      if (dx) { e.preventDefault(); anim.currentTime += dx * msPerPx; }
-    }, { passive: false });
-
-    sc.addEventListener("pointerenter", () => sc.classList.add("paused"));
-    sc.addEventListener("pointerleave", () => {
-      if (!down) sc.classList.remove("paused");
-    });
-  })();
-
-  // edge-wrap — cards rise, turn and visibly dissolve near the rail; no hard cut
-  (function () {
-    const sc = document.getElementById("p13-scroll");
-    if (!sc) return;
-    const cards = [...sc.querySelectorAll(".p13")];
-    const maxAngle = 30, lift = 24, fadePx = 520, tuck = 60, turnEnd = 0.95;
-    const cardW = cards[0].offsetWidth || 240;
-    let railW = 180;
-    const measure = () => {
-      const railEl = document.querySelector(".side");
-      railW = railEl ? parseFloat(getComputedStyle(railEl).width) || 180 : 180;
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    const apply = () => {
-      const rect = sc.getBoundingClientRect();
-      if (!rect.width) return;
-      const cx = rect.left + rect.width / 2;
-      const half = rect.width / 2;
-      const fadeEndL = (railW - tuck + cardW / 2 - cx) / half;
-      const fadeStartL = fadeEndL + fadePx / half;
-      for (const card of cards) {
-        const c = card.getBoundingClientRect();
-        const p = (c.left + c.width / 2 - cx) / half;
-        const q = Math.min(Math.abs(p), turnEnd);
-        const angle = Math.sign(p) * q * (maxAngle / turnEnd);
-        const y = -((q / turnEnd) ** 2) * lift;
-        let opacity = 1;
-        if (p < fadeEndL) opacity = 0;
-        else if (p < fadeStartL) opacity = (p - fadeEndL) / (fadeStartL - fadeEndL);
-        card.style.transform = `translateY(${y.toFixed(1)}px) rotateY(${angle.toFixed(1)}deg)`;
-        card.style.opacity = opacity.toFixed(3);
+    const finishDrag = e => {
+      if (!drag) return;
+      const dx = e ? e.clientX - drag.startX : dragDx;
+      const dt = Math.max(1, Date.now() - drag.startTime);
+      const moved = drag.moved;
+      drag = null;
+      isDragging = false;
+      sc.classList.remove("dragging");
+      if (moved) {
+        suppressClick = true;
+        const spreadScale = Math.min(1, Math.max(0.55, sc.clientWidth / 1080));
+        const velocity = dx / dt;
+        const stepDelta = Math.abs(velocity) > 0.35
+          ? (dx < 0 ? 1 : -1)
+          : Math.round(-dx / (CARD_STEP * spreadScale));
+        dragDx = 0;
+        setFocus(focusIndex + stepDelta);
+        setTimeout(() => { suppressClick = false; }, 60);
+      } else {
+        dragDx = 0;
+        render();
       }
     };
-    let lastTick = 0;
-    const loop = () => {
-      lastTick = performance.now();
+
+    window.addEventListener("pointerup", finishDrag);
+    window.addEventListener("pointercancel", () => finishDrag(null));
+
+    sc.addEventListener("wheel", e => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!dx) return;
+      e.preventDefault();
+      wheelAccum += dx;
+      if (Math.abs(wheelAccum) >= 55) {
+        setFocus(focusIndex + (wheelAccum > 0 ? 1 : -1));
+        wheelAccum = 0;
+      }
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => { wheelAccum = 0; }, 160);
+    }, { passive: false });
+
+    window.addEventListener("keydown", e => {
       const home = document.getElementById("home-view");
-      if (home && !home.classList.contains("hidden")) apply();
-      requestAnimationFrame(loop);
+      if (!home || home.classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); setFocus(focusIndex - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); setFocus(focusIndex + 1); }
+    });
+
+    window.addEventListener("resize", render);
+    render();
+
+    return {
+      cards,
+      getFocusIndex: () => focusIndex,
+      setFocus,
+      wasDragged: () => suppressClick,
     };
-    requestAnimationFrame(loop);
-    // fallback for tabs where rAF is throttled to zero (backgrounded)
-    setInterval(() => {
-      if (performance.now() - lastTick < 100) return;
-      const home = document.getElementById("home-view");
-      if (home && !home.classList.contains("hidden")) apply();
-    }, 120);
   })();
 
   const homeView = document.getElementById("home-view");
@@ -1358,6 +1454,7 @@
     if (!name || projectMap.has(name)) return;
     projectMap.set(name, {
       name, slug: slugify(name),
+      href: card.dataset.href || "",
       status: card.querySelector(".p13__country")?.textContent.trim() || "",
       year: card.querySelector(".p13__year")?.textContent.trim() || "",
       kicker: card.querySelector(".pcard__kicker")?.textContent.trim() || "project",
@@ -1429,6 +1526,7 @@
       setExpanded("projects");
       const item = (window.FARUQ_PROJECTS || []).find(value => value.slug === project[1]) || [...projectMap.values()].find(value => value.slug === project[1]);
       if (!item) return renderRoute("/");
+      if (item.href) { location.replace(item.href); return; }
       detailView.innerHTML = `<h1>${escapeHtml(item.name)}</h1><div class="detail-view__body">${markdown(item.body || item.summary)}</div>`;
       return;
     }
@@ -1450,9 +1548,18 @@
     const routeLink = event.target.closest("a[data-route]");
     if (routeLink) { event.preventDefault(); go(routeLink.dataset.route); return; }
     const card = event.target.closest(".p13");
-    if (card && !document.getElementById("p13-scroll")?.classList.contains("dragging")) {
+    if (card && (!window.STAMP_FAN || !window.STAMP_FAN.wasDragged())) {
+      const fan = window.STAMP_FAN;
+      const idx = fan ? fan.cards.indexOf(card) : -1;
+      if (fan && idx >= 0 && idx !== fan.getFocusIndex()) {
+        fan.setFocus(idx);
+        return;
+      }
       const item = projectMap.get(card.querySelector(".p13__issue")?.textContent.trim());
-      if (item) go(`/projects/${item.slug}`);
+      if (item) {
+        if (item.href) { location.href = item.href; }
+        else { go(`/projects/${item.slug}`); }
+      }
     }
   });
   window.addEventListener("popstate", () => renderRoute(location.pathname));
