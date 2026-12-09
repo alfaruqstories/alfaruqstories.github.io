@@ -582,8 +582,8 @@
           A Freewrite fork that keeps its simple, distraction-free writing tools, with an AI agent as a second-read editor that never writes for you.
         </p>
         <div class="hero__actions">
-          <button type="button" class="btn-ink" id="downloadBtn">Download for Mac</button>
-          <span class="download-note" id="downloadNote">macOS &amp; iOS · build coming soon</span>
+          <a class="btn-ink" href="https://github.com/alfaruqstories/alfaruqstories.github.io/releases/download/takarda-v1.0/Takarda-1.0.dmg" download>Download for Mac</a>
+          <span class="download-note">macOS 14+ · 2 MB DMG</span>
         </div>
       </header>
 
@@ -729,13 +729,6 @@
   const scrim = document.querySelector(".scrim");
   burger.addEventListener("click", () => document.body.classList.toggle("nav-open"));
   scrim.addEventListener("click", () => document.body.classList.remove("nav-open"));
-
-  // Download button feedback until a notarised Mac release is published
-  const downloadBtn = document.getElementById("downloadBtn");
-  const downloadNote = document.getElementById("downloadNote");
-  downloadBtn.addEventListener("click", () => {
-    downloadNote.textContent = "Signed Mac build coming soon. Check back shortly.";
-  });
 
   // Floating icon-only switcher (shows active icon; reveals others on hover or tap)
   const heroImg = document.getElementById("heroImg");
