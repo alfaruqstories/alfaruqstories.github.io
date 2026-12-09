@@ -37,13 +37,6 @@
     --font-display: "Cormorant Garamond", serif;
     --font-mono: "IBM Plex Mono", monospace;
   }
-  body.mood-misty { --ground: #eaf3fa; --paper-strong: #e2edf6; }
-  body.mood-mint   { --ground: #e8f5ec; --paper-strong: #ddeee2; }
-  body.mood-cream  { --ground: #fbf3e4; --paper-strong: #f3e8d3; }
-  body.mood-blush  { --ground: #f9e8ec; --paper-strong: #f1dde3; }
-  body.mood-lavender { --ground: #f0eaf8; --paper-strong: #e8def2; }
-  body.mood-sky    { --ground: #e4f0f9; --paper-strong: #d9e9f4; }
-  body.mood-peach  { --ground: #fbeedd; --paper-strong: #f3e2c9; }
 
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; }
@@ -67,6 +60,7 @@
     background: var(--ground);
     box-shadow: 0 0 60px rgba(17,17,17,0.12);
     position: relative;
+    overflow: hidden;
     transition: background 0.4s ease;
   }
 
@@ -109,6 +103,20 @@
     justify-content: space-between;
   }
   .side__top { display: grid; gap: 2rem; }
+  .side__home {
+    display: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.2rem;
+    line-height: 0.9;
+    text-decoration: none;
+    color: var(--ink);
+    letter-spacing: -0.04em;
+  }
+  .side__home:hover { opacity: 0.65; }
+  body.is-subpage .side__home { display: inline-block; }
+  body.is-subpage .side__spacer { display: none; }
+  body.is-subpage .foot { display: none; }
   .side__spacer { height: 1.5rem; }
   .side__nav { display: grid; gap: 0.1rem; }
   .side__nav a {
@@ -133,29 +141,7 @@
     transition: opacity 0.15s ease;
   }
   .side__icons a:hover { opacity: 1; }
-  .side__bottom {
-    display: grid;
-    gap: 0.5rem;
-    margin-bottom: 3.5rem;
-  }
-  .side__bottom .mood-toggle { margin-left: 0.35rem; }
-  .mood-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 19px;
-    height: 19px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    opacity: 0.85;
-    transition: opacity 0.15s ease, transform 0.2s ease;
-  }
-  .mood-toggle:hover { opacity: 1; transform: rotate(90deg); }
-  .side__bottom { display:flex; align-items:center; margin-bottom:3.5rem; }
-  .side__bottom .mood-toggle { margin-left:.35rem; }
+  .side__bottom { display: flex; align-items: center; margin-bottom: 3.5rem; }
 
   /* ---------- footer ---------- */
   .foot {
@@ -175,6 +161,8 @@
     line-height: 0.8;
     letter-spacing: -0.08em;
     color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
   }
   .foot__name .init { display: none; }
   .foot__status {
@@ -212,15 +200,24 @@
     grid-area: main;
     min-height: 0;
     padding: 1rem 2.6rem 0 2rem;
-    overflow: visible;
+    overflow-x: hidden;
     overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     display: flex;
     align-items: center;
   }
-  .main__left { width: 100%; margin-top: 4rem; }
-  /* Keep the left rail in the grid; let the carousel own its horizontal scroll. */
-  #postcards13 { width:100%; max-width:none; margin-left:0; }
+  .main__left { width: 100%; min-width: 0; margin-top: 4rem; overflow-x: hidden; }
+  #home-view { width: 100%; overflow-x: hidden; }
+  /* Keep the left rail in the grid; clip any horizontal fan overflow without showing a scrollbar. */
+  #postcards13 { width:100%; max-width:none; margin-left:0; overflow-x:clip; overflow-y:visible; }
   .pcards13 { max-width:100%; -webkit-mask-image:none; mask-image:none; }
+  .main::-webkit-scrollbar,
+  #home-view::-webkit-scrollbar,
+  #postcards13::-webkit-scrollbar,
+  .pcards13::-webkit-scrollbar {
+    display: none;
+  }
   .pcard__back{transform:rotateY(180deg);background:var(--paper-strong);padding:1.15rem;justify-content:space-between}
   .pcard__kicker{font-family:var(--font-mono);font-size:.48rem;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-faint)}
   .pcard__title{font-family:var(--font-display);font-weight:700;font-size:1.45rem;margin:.35rem 0 .5rem;line-height:1.02}
@@ -297,73 +294,6 @@
   .book__body h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; margin: 0 0 0.3rem; line-height: 1.02; }
   .book__body p { font-size: 0.74rem; color: rgba(17,17,17,0.72); margin: 0 0 0.4rem; }
   .book__meta { font-size: 0.58rem; color: rgba(17,17,17,0.5); }
-
-  /* ---------- mood popup ---------- */
-  .mood-pop {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(17,17,17,0.35);
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 2.5rem;
-  }
-  .mood-pop.open { display: flex; }
-  .mood-pop__card {
-    background: var(--paper);
-    border-radius: 14px;
-    padding: 1.6rem 1.7rem 1.4rem;
-    max-width: 22rem;
-    width: calc(100% - 2rem);
-    box-shadow: 0 20px 60px rgba(17,17,17,0.3);
-  }
-  .mood-pop__card h2 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.5rem;
-    margin: 0 0 0.3rem;
-  }
-  .mood-pop__card p {
-    font-size: 0.78rem;
-    color: var(--ink-soft);
-    margin: 0 0 1.1rem;
-  }
-  .mood-pop__grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.5rem;
-  }
-  .mood-pop__grid button {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--paper-strong);
-    padding: 0.6rem 0.2rem;
-    font-family: var(--font-mono);
-    font-size: 0.64rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink);
-    cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
-  .mood-pop__grid button:hover {
-    transform: translateY(-2px);
-    border-color: var(--ink);
-  }
-  .mood-pop__dismiss {
-    margin-top: 1rem;
-    background: none;
-    border: none;
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-    cursor: pointer;
-    padding: 0;
-  }
-  .mood-pop__dismiss:hover { color: var(--ink); }
 
   /* mobile */
   @media (max-width: 900px) {
@@ -453,11 +383,6 @@
 
   /* Fey — receipt lines */
   .p10__art--fey{width:72%}
-  .p10__art--takarda{width:58%}
-  .p10__sheet{width:100%;background:rgba(255,255,255,.94);border-radius:3px;padding:7px 8px;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 6px rgba(0,0,0,.22)}
-  .p10__sheetline{height:2.5px;border-radius:2px;background:rgba(17,17,17,.35);width:100%}
-  .p10__sheetline--sage{background:rgba(46,125,83,.45);width:82%}
-  .p10__sheetline--amber{background:rgba(217,154,43,.58);width:68%}
   .p10__po{width:100%;display:flex;flex-direction:column;gap:5px;padding:.3rem;position:relative}
   .p10__line{height:2px;background:rgba(255,255,255,.75);border-radius:1px;width:100%}
   .p10__ok{position:absolute;right:-.2rem;bottom:-.2rem;border:1.5px solid #fff;color:#fff;font-family:var(--font-mono);font-size:.44rem;letter-spacing:.1em;padding:.12rem .24rem;border-radius:2px;transform:rotate(-8deg);background:rgba(0,0,0,.25)}
@@ -541,8 +466,8 @@
 
 
   /* ============ V13 — STAMPSTACK 3D COVERFLOW FAN (lottabydesign/stampstack, MIT) ============ */
-  #postcards13{max-width:none;width:100%;margin-left:0}
-  .pcards13{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:24rem;overflow:visible;cursor:grab;user-select:none;touch-action:pan-y;perspective:1200px}
+  #postcards13{max-width:none;width:100%;margin-left:0;overflow-x:clip;overflow-y:visible}
+  .pcards13{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:24rem;overflow-x:clip;overflow-y:visible;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;user-select:none;touch-action:pan-y;perspective:1200px}
   .pcards13.dragging{cursor:grabbing}
   .pcards13.dragging .p13__inner{transform:none !important;transition:none}
   .p13__track{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;transform-style:preserve-3d}
@@ -573,6 +498,24 @@
   .p13__stamp--b-wave .p13__art > *{scale:2.8}
   .p13__stamp--b-zigzag .p13__art > *{scale:2.4}
   .p13__stamp--b-honey .p13__art > *{scale:2.4}
+  .p13__art.p10__art--takarda,
+  .p13__art.p10__art--steward {
+    top: 48%;
+    width: 62%;
+    height: auto;
+  }
+  .p13__stamp .p10__art--takarda > *,
+  .p13__stamp .p10__art--steward > * {
+    scale: 1 !important;
+  }
+  .p10__shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
 
   /* 11 bold border patterns — all at the edge, thick strokes */
   .p13__stamp--b-scallop .p13__border{
@@ -789,6 +732,7 @@
 
   <aside class="side">
     <div class="side__top">
+      <a class="side__home" href="/" data-route="/" aria-label="Home">F</a>
       <div class="side__spacer"></div>
       <nav class="side__nav">
          <div class="nav-group" data-group="projects">
@@ -798,13 +742,13 @@
           </div>
         </div>
         <div class="nav-group" data-group="posts">
-          <a href="/posts" data-route="/posts">Posts</a>
+          <a href="/posts/">Posts</a>
           <div class="nav-submenu" id="post-submenu">
-            <a class="nav-group__see-all" href="/posts" data-route="/posts">See all</a>
+            <a href="/posts/the-discovery-problem/">The Discovery problem</a>
           </div>
          </div>
-         <a href="/photos" data-route="/photos">Photos</a>
-         <a href="/profile" data-route="/profile">Profile</a>
+         <a href="/photos/">Photos</a>
+         <a href="/profile/">Profile</a>
       </nav>
       <div class="side__icons">
         <a href="https://github.com/alfaruqstories" aria-label="GitHub" title="GitHub">
@@ -819,15 +763,9 @@
         <a href="https://instagram.com/theunpublishedgallery" aria-label="Instagram" title="Instagram">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </a>
-        <a href="https://alfaruqstories.substack.com" aria-label="Substack" title="Substack">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><rect x="4" y="4.5" width="16" height="2.6" rx="1.3"/><rect x="4" y="9.2" width="16" height="4" rx="1.6"/><rect x="4" y="15.2" width="16" height="4" rx="1.6"/></svg>
-        </a>
         <a href="https://calendar.app.google/BHj7XMbX437S3hRb7" aria-label="Book a chat" title="Book a chat">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 2.5h2v2h6v-2h2v2h2.25A2.75 2.75 0 0 1 22 7.25v11A2.75 2.75 0 0 1 19.25 21H4.75A2.75 2.75 0 0 1 2 18.25v-11A2.75 2.75 0 0 1 4.75 4.5H7v-2Zm-2.25 4A.75.75 0 0 0 4 7.25V9h16V7.25a.75.75 0 0 0-.75-.75H18v1h-2v-1H9v1H7v-1H4.75ZM20 11H4v7.25c0 .414.336.75.75.75h14.5a.75.75 0 0 0 .75-.75V11Z"/></svg>
         </a>
-        <button class="mood-toggle" aria-label="Change mood" title="Change mood">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4 4 0 0 0 7 0"/><circle cx="9" cy="9.5" r="0.6" fill="currentColor" stroke="none"/><circle cx="15" cy="9.5" r="0.6" fill="currentColor" stroke="none"/></svg>
-        </button>
        </div>
      </div>
      <div class="side__bottom"></div>
@@ -1084,7 +1022,7 @@
               <div class="p13__border"></div>
               <span class="p13__country">ACTIVE</span>
               <div class="p13__art p10__art--steward">
-                <div class="p10__branch"><div class="p10__br br1"></div><div class="p10__br br2"></div><div class="p10__br br3"></div><div class="p10__dot dot1"></div></div>
+                <img class="p10__shot" src="/assets/stamps/git-steward.webp" alt="git-steward dashboard" loading="lazy" />
               </div>
               <span class="p13__year">2025</span>
               <span class="p13__issue">git-steward</span>
@@ -1168,13 +1106,7 @@
               <div class="p13__border"></div>
               <span class="p13__country">MAC &amp; IOS</span>
               <div class="p13__art p10__art--takarda">
-                <div class="p10__sheet">
-                  <div class="p10__sheetline" style="width:52%"></div>
-                  <div class="p10__sheetline"></div>
-                  <div class="p10__sheetline p10__sheetline--sage"></div>
-                  <div class="p10__sheetline" style="width:92%"></div>
-                  <div class="p10__sheetline p10__sheetline--amber"></div>
-                </div>
+                <img class="p10__shot" src="/takarda/assets/mac-comments-light.webp" alt="Takarda writing app" loading="lazy" />
               </div>
               <span class="p13__year">2026</span>
               <span class="p13__issue">Takarda</span>
@@ -1202,7 +1134,7 @@
 
   <footer class="foot">
     <div class="foot__left">
-      <span class="foot__name"><span class="full">Faruq</span><span class="init">F</span></span>
+      <a class="foot__name" href="/" data-route="/" aria-label="Home"><span class="full">Faruq</span><span class="init">F</span></a>
       <span class="foot__status">PRESENTLY: INFRASTRUCTURE FOR PHARMACIES TO FIX HEALTHCARE</span>
     </div>
     <aside class="posts" id="latest-posts" aria-label="Latest posts"></aside>
@@ -1210,73 +1142,10 @@
 
 </div>
 
-<!-- mood popup -->
-<div class="mood-pop" id="moodPop">
-  <div class="mood-pop__card">
-    <h2>What's your mood today?</h2>
-    <div class="mood-pop__grid">
-      <button data-mood="paper">Clear</button>
-      <button data-mood="misty">Focused</button>
-      <button data-mood="mint">Fresh</button>
-      <button data-mood="cream">Cozy</button>
-      <button data-mood="blush">Hopeful</button>
-      <button data-mood="lavender">Dreamy</button>
-      <button data-mood="sky">Chill</button>
-      <button data-mood="peach">Sunny</button>
-    </div>
-    <button class="mood-pop__dismiss" id="moodDismiss">or keep it plain</button>
-  </div>
-</div>
-
 <script>
   window.FARUQ_PROJECTS = [{"slug":"fey","name":"Fey","summary":"Always-on desktop procurement agent: monitors stock, sources suppliers, drafts purchase orders across ERPs.","body":"Always-on desktop procurement agent: monitors stock, sources suppliers, drafts purchase orders across ERPs."},{"slug":"symphonyrx","name":"SymphonyRx","summary":"Multimodal onboarding and LLM orchestration: converts CSV, PDF and handwritten pharmacy data into inventory schema. 1 week → 10 minutes.","body":"Multimodal onboarding and LLM orchestration: converts CSV, PDF and handwritten pharmacy data into inventory schema. 1 week → 10 minutes."},{"slug":"rxlink","name":"RxLink","summary":"Prescription link and routing layer: connects prescriber to pharmacy to patient refill.","body":"Prescription link and routing layer: connects prescriber to pharmacy to patient refill."},{"slug":"coreos","name":"CoreOS","summary":"Internal operations platform. Reduced average order handle time from 3 hours to 37 minutes.","body":"Internal operations platform. Reduced average order handle time from 3 hours to 37 minutes."},{"slug":"dispensaryos","name":"DispensaryOS","summary":"Pharmacy POS, inventory and operating system — live across 1,000+ pharmacies in Nigeria.","body":"Pharmacy POS, inventory and operating system — live across 1,000+ pharmacies in Nigeria."},{"slug":"policy-vault","name":"Policy Vault","summary":"RAG-powered research tool over 9,000+ African policy documents. Query, compare, synthesise with natural language.","body":"RAG-powered research tool over 9,000+ African policy documents. Query, compare, synthesise with natural language."},{"slug":"dbmanager","name":"DBManager","summary":"Premium desktop database manager: 50+ databases, SSH tunnels, AI queries. Open source.","body":"Premium desktop database manager: 50+ databases, SSH tunnels, AI queries. Open source."},{"slug":"brainbridge","name":"BrainBridge","summary":"Generate portable Markdown artifacts from Obsidian vaults — carry your notes between agents.","body":"Generate portable Markdown artifacts from Obsidian vaults — carry your notes between agents."},{"slug":"how-we-cared","name":"How we cared","summary":"Famasi's 2025 annual recap — how we cared for individuals, providers and pharmacies.","body":"Famasi's 2025 annual recap — how we cared for individuals, providers and pharmacies."},{"slug":"git-steward","name":"git-steward","summary":"Local-first git worktree hygiene: scan, dashboard, checkpoint, serve. Never lose local work.","body":"Local-first git worktree hygiene: scan, dashboard, checkpoint, serve. Never lose local work."},{"slug":"mcp-ferry","name":"mcp ferry","summary":"One local gateway that aggregates every agent MCP server — one login, shared across all coding agents.","body":"One local gateway that aggregates every agent MCP server — one login, shared across all coding agents."},{"slug":"agentindex","name":"AgentIndex","summary":"A long list directory of all agent products and tools to collaborate with LLMs.","body":"A long list directory of all agent products and tools to collaborate with LLMs."},{"slug":"takarda","name":"Takarda","href":"/takarda/","summary":"Quiet Mac & iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose.","body":"Quiet Mac & iPhone writing app with a local AI editor that leaves anchored margin notes and never rewrites your prose."}];
   window.FARUQ_PROFILE = "Co-founder and Head of Product at Famasi Africa, building pharmacy infrastructure for Nigeria and emerging markets.\n\nI work across product, growth, operations, and AI product development to turn fragmented pharmacy workflows into usable software, networks, and tools.";
   window.FARUQ_PHOTOS = [{"url":"/photos/ig-608844231.jpg","alt":""},{"url":"/photos/ig-610768087.jpg","alt":""},{"url":"/photos/ig-617527867.jpg","alt":""},{"url":"/photos/ig-621600302.jpg","alt":""},{"url":"/photos/ig-624514987.jpg","alt":""},{"url":"/photos/ig-625129129.jpg","alt":""},{"url":"/photos/ig-625210636.jpg","alt":""},{"url":"/photos/ig-626762427.jpg","alt":""},{"url":"/photos/ig-627550682.jpg","alt":""},{"url":"/photos/ig-629176585.jpg","alt":""},{"url":"/photos/ig-632844679.jpg","alt":""},{"url":"/photos/ig-672967434.jpg","alt":""}];
-  const MOOD_TTL = 30 * 60 * 1000;
-  const moods = {
-    paper:    { cls: "",       ground: "#ffffff" },
-    misty:    { cls: "mood-misty",    ground: "#eaf3fa" },
-    mint:     { cls: "mood-mint",     ground: "#e8f5ec" },
-    cream:    { cls: "mood-cream",    ground: "#fbf3e4" },
-    blush:    { cls: "mood-blush",    ground: "#f9e8ec" },
-    lavender: { cls: "mood-lavender", ground: "#f0eaf8" },
-    sky:      { cls: "mood-sky",      ground: "#e4f0f9" },
-    peach:    { cls: "mood-peach",    ground: "#fbeedd" },
-  };
-
-  function getStoredMood() {
-    const name = localStorage.getItem("faruq-mood");
-    const at = parseInt(localStorage.getItem("faruq-mood-at") || "0", 10);
-    return moods[name] ? { name, at } : null;
-  }
-  function moodIsFresh(at) { return Date.now() - at < MOOD_TTL; }
-  function applyMoodVisual(name) {
-    document.body.classList.remove(...Object.values(moods).map(m => m.cls).filter(Boolean));
-    if (moods[name].cls) document.body.classList.add(moods[name].cls);
-  }
-  function saveMood(name) {
-    localStorage.setItem("faruq-mood", name);
-    localStorage.setItem("faruq-mood-at", String(Date.now()));
-  }
-  function openPopup() { document.getElementById("moodPop").classList.add("open"); }
-  function closePopup() { document.getElementById("moodPop").classList.remove("open"); }
-
-  const stored = getStoredMood();
-  if (stored && moodIsFresh(stored.at)) applyMoodVisual(stored.name);
-
-  document.querySelectorAll(".mood-pop__grid button").forEach(b => {
-    b.addEventListener("click", () => {
-      applyMoodVisual(b.dataset.mood);
-      saveMood(b.dataset.mood);
-      closePopup();
-    });
-  });
-  document.getElementById("moodDismiss").addEventListener("click", () => {
-    saveMood("paper");
-    applyMoodVisual("paper");
-    closePopup();
-  });
-  document.querySelectorAll(".mood-toggle").forEach(b => b.addEventListener("click", openPopup));
 
   let localPosts = [];
 
@@ -1323,6 +1192,8 @@
     let focusIndex = takardaIdx >= 0 ? takardaIdx : 0;
     let dragDx = 0;
     let isDragging = false;
+    let hovered = false;
+    let autoTimer = null;
     let drag = null;
     let suppressClick = false;
     let wheelAccum = 0;
@@ -1357,11 +1228,25 @@
     const setFocus = next => {
       focusIndex = ((next % n) + n) % n;
       render();
+      restartAuto();
     };
+
+    const restartAuto = () => {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => {
+        const home = document.getElementById("home-view");
+        if (hovered || isDragging || document.hidden || !home || home.classList.contains("hidden")) return;
+        setFocus(focusIndex + 1);
+      }, 3800);
+    };
+
+    sc.addEventListener("pointerenter", () => { hovered = true; });
+    sc.addEventListener("pointerleave", () => { hovered = false; restartAuto(); });
 
     sc.addEventListener("pointerdown", e => {
       drag = { startX: e.clientX, startTime: Date.now(), moved: false };
       suppressClick = false;
+      restartAuto();
     });
 
     window.addEventListener("pointermove", e => {
@@ -1424,8 +1309,9 @@
       if (e.key === "ArrowRight") { e.preventDefault(); setFocus(focusIndex + 1); }
     });
 
-    window.addEventListener("resize", render);
+      window.addEventListener("resize", render);
     render();
+    restartAuto();
 
     return {
       cards,
@@ -1466,13 +1352,16 @@
   const setExpanded = group => projectGroups.forEach(item => item.classList.toggle("collapsed", item.dataset.group !== group));
   projectSubmenu.innerHTML = [...projectMap.values()].slice(0, 3).map(item => `<a href="/projects/${item.slug}" data-route="/projects/${item.slug}">${escapeHtml(item.name)}</a>`).join("") + `<a class="nav-group__see-all" href="/projects" data-route="/projects">See all</a>`;
   const renderPosts = () => {
-    postSubmenu.innerHTML = localPosts.slice(0, 3).map(item => `<a href="/posts/${item.slug}" data-route="/posts/${item.slug}">${escapeHtml(item.title)}</a>`).join("") + `<a class="nav-group__see-all" href="/posts" data-route="/posts">See all</a>`;
+    const sorted = [...localPosts].sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
+    postSubmenu.innerHTML = sorted.map(item => `<a href="/posts/${item.slug}/">${escapeHtml(item.title)}</a>`).join("");
   };
   const renderPostsPage = () => {
-    detailView.innerHTML = `<div class="detail-view__body">${localPosts.map(item => `<p><a href="/posts/${item.slug}" data-route="/posts/${item.slug}">${escapeHtml(item.title)}</a></p>`).join("")}</div>`;
+    const sorted = [...localPosts].sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
+    detailView.innerHTML = `<div class="detail-view__body">${sorted.map(item => `<p><a href="/posts/${item.slug}/">${escapeHtml(item.title)}</a></p>`).join("")}</div>`;
   };
   const renderLatestPosts = () => {
-    document.getElementById("latest-posts").innerHTML = localPosts.slice(0, 3).map(item => `<a href="/posts/${item.slug}" data-route="/posts/${item.slug}"><span>${escapeHtml(item.title)}</span><span>→</span></a>`).join("");
+    const sorted = [...localPosts].sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
+    document.getElementById("latest-posts").innerHTML = sorted.slice(0, 3).map(item => `<a href="/posts/${item.slug}/"><span>${escapeHtml(item.title)}</span><span>→</span></a>`).join("");
   };
   const renderPhotos = () => {
     const items = window.FARUQ_PHOTOS || [];
@@ -1502,9 +1391,11 @@
     const cleanPath = path.replace(/\/+$/, "") || "/";
     const project = cleanPath.match(/^\/projects\/([^/]+)$/);
     const post = cleanPath.match(/^\/posts\/([^/]+)$/);
+    const isHome = cleanPath === "/" || cleanPath === "/projects";
+    document.body.classList.toggle("is-subpage", !isHome);
     document.querySelectorAll("[data-route]").forEach(link => link.classList.toggle("active", link.dataset.route === cleanPath));
-    if (cleanPath === "/" || cleanPath === "/projects") {
-      projectGroups.forEach(item => item.classList.add("collapsed"));
+    if (isHome) {
+      projectGroups.forEach(item => item.classList.toggle("collapsed", item.dataset.group !== "posts"));
       homeView.classList.remove("hidden"); detailView.classList.remove("active"); return;
     }
     homeView.classList.add("hidden"); detailView.classList.add("active");
@@ -1564,7 +1455,8 @@
   });
   window.addEventListener("popstate", () => renderRoute(location.pathname));
   fetch("/posts.json").then(response => response.json()).then(posts => {
-    localPosts = posts; renderPosts(); renderLatestPosts();
+    localPosts = [...posts].sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")));
+    renderPosts(); renderLatestPosts();
     renderRoute(location.pathname);
   }).catch(() => renderRoute(location.pathname));
   renderRoute(location.pathname);
