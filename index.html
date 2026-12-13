@@ -71,6 +71,8 @@
   /* ---------- left rail ---------- */
   .side {
     grid-area: side;
+    position: relative;
+    z-index: 2;
     padding: 3rem 1.6rem 0;
     display: flex;
     flex-direction: column;
@@ -120,6 +122,9 @@
   /* ---------- footer ---------- */
   .foot {
     grid-area: foot;
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
     padding: 0.4rem 1.6rem 0.8rem 1.5rem;
     display: flex;
     justify-content: space-between;
@@ -127,6 +132,7 @@
     gap: 2rem;
     flex-wrap: wrap;
   }
+  .foot a { pointer-events: auto; }
   .foot__left { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
   .foot__name {
     font-family: var(--font-display);
@@ -184,8 +190,6 @@
   .main__left { width: 100%; min-width: 0; margin-top: 4rem; overflow-x: hidden; }
   #home-view { width: 100%; overflow-x: hidden; }
   /* Keep the left rail in the grid; clip any horizontal fan overflow without showing a scrollbar. */
-  #postcards13 { width:100%; max-width:none; margin-left:0; overflow-x:clip; overflow-y:visible; }
-  .pcards13 { max-width:100%; -webkit-mask-image:none; mask-image:none; }
   .main::-webkit-scrollbar,
   #home-view::-webkit-scrollbar,
   #postcards13::-webkit-scrollbar,
@@ -312,12 +316,11 @@
       width: min(17rem, 84vw);
       z-index: 70;
       background: var(--paper);
-      box-shadow: 12px 0 40px rgba(17,17,17,0.12);
       transform: translateX(-102%);
       transition: transform 0.3s ease;
       padding: 3.5rem 1.6rem 0;
     }
-    body.nav-open .side { transform: none; }
+    body.nav-open .side { transform: none; box-shadow: 12px 0 40px rgba(17,17,17,0.12); }
     .main__left { margin-top: auto; margin-bottom: auto; }
   }
 
@@ -438,8 +441,10 @@
 
 
   /* ============ V13 — STAMPSTACK 3D COVERFLOW FAN (lottabydesign/stampstack, MIT) ============ */
-  #postcards13{max-width:none;width:100%;margin-left:0;overflow-x:clip;overflow-y:visible}
-  .pcards13{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:24rem;overflow-x:clip;overflow-y:visible;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;user-select:none;touch-action:pan-y;perspective:1200px}
+  /* Centred on the screen (.deck), not on the space left over by the menu and footer. */
+  #postcards13{position:absolute;inset:0;pointer-events:none}
+  .pcards13{pointer-events:auto}
+  .pcards13{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:calc(100% - 22.5rem);height:24rem;overflow-x:clip;overflow-y:visible;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;user-select:none;touch-action:pan-y;perspective:1200px}
   .pcards13.dragging{cursor:grabbing}
   .pcards13.dragging .p13__inner{transform:none !important;transition:none}
   .p13__track{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;transform-style:preserve-3d}
@@ -647,6 +652,8 @@
   .p13foot__text{font-family:var(--font-sans);font-size:.78rem;color:var(--ink-soft);margin:0;max-width:20rem;line-height:1.5}
 
   /* mobile */
+  @media(max-width:900px){.pcards13{width:100%}}
+  @media(min-width:901px){.pcards13{--fade:linear-gradient(90deg,transparent,#000 4rem,#000 calc(100% - 4rem),transparent);-webkit-mask-image:var(--fade);mask-image:var(--fade)}}
   @media(max-width:700px){
     .p13foot{flex-direction:column;gap:.9rem;text-align:center;padding:1.8rem 1rem 2rem}
     .p13{width:12.5rem}
@@ -1133,21 +1140,24 @@
     ];
     const CARD_STEP = FAN_STOPS[1].tx;
 
-    // Size the cards from the space above the footer; everything on a card grows with it.
+    // The fan sits in the exact middle of the screen. Cards shrink only when the ones
+    // beside the front card would touch the footer.
     let cardZoom = 1;
     const spread = () => Math.min(1, Math.max(0.55, sc.clientWidth / (cardZoom * 800)));
     const dragStep = () => CARD_STEP * spread() * cardZoom;
     const fitCards = () => {
-      const main = document.querySelector(".main");
-      const base = window.innerWidth <= 700 ? 200 : 248;
-      const byWidth = sc.clientWidth * (window.innerWidth <= 700 ? 0.66 : 0.27) / base;
-      const tall = base * 316.88 / 277.508 * 1.14;   // card height, plus room for its tilt and shadow
-      const byHeight = (main.clientHeight - 110) / tall;
-      cardZoom = Math.min(1.4, Math.max(1, Math.min(byWidth, byHeight)));
+      if (!sc.clientWidth) return;                    // home page is hidden
+      const phone = window.innerWidth <= 700;
+      const base = phone ? 200 : 248;
+      const tall = base * 316.88 / 277.508 * 1.053;   // front card, which sits slightly nearer
+      const byWidth = Math.max(1, sc.clientWidth * (phone ? 0.555 : 0.27) / base);
+      const foot = document.querySelector(".foot").getBoundingClientRect();
+      const roomBelow = foot.top - 8 - window.innerHeight / 2;
+      const byFooter = roomBelow * 2 / (tall * 0.88); // side cards are 0.88 as tall
+      cardZoom = Math.min(1.3, Math.max(0.85, Math.min(byWidth, byFooter)));
       sc.style.setProperty("--card-zoom", cardZoom.toFixed(3));
-      sc.style.height = `${Math.round(tall * cardZoom + 40)}px`;
+      sc.style.height = `${Math.round(tall * cardZoom + 60)}px`;
     };
-    const BASELINE_Y = -12;
 
     const posFromOffset = off => {
       const abs = Math.abs(off);
@@ -1198,7 +1208,7 @@
         card.style.transition = isDragging
           ? "none"
           : "transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94)";
-        card.style.transform = `translateY(${BASELINE_Y}px) translateX(${(p.tx * spreadScale).toFixed(1)}px) translateZ(${p.tz.toFixed(1)}px) rotateY(${p.ry.toFixed(1)}deg) scale(${p.sc.toFixed(3)})`;
+        card.style.transform = `translateX(${(p.tx * spreadScale).toFixed(1)}px) translateZ(${p.tz.toFixed(1)}px) rotateY(${p.ry.toFixed(1)}deg) scale(${p.sc.toFixed(3)})`;
         card.style.opacity = p.op.toFixed(3);
         card.style.zIndex = String(n - Math.round(abs));
         card.style.pointerEvents = p.op > 0.1 ? "auto" : "none";
@@ -1306,9 +1316,11 @@
       if (e.key === "ArrowRight") { e.preventDefault(); setFocus(focusIndex + 1); }
     });
 
-    window.addEventListener("resize", () => { fitCards(); render(); });
-    fitCards();
-    render();
+    const refit = () => { fitCards(); render(); };
+    window.addEventListener("resize", refit);
+    // The footer changes height when fonts and posts load, and comes back when you return home.
+    new ResizeObserver(refit).observe(document.querySelector(".foot"));
+    refit();
     restartAuto();
 
     return {
