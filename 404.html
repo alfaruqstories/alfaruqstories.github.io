@@ -1133,17 +1133,17 @@
     ];
     const CARD_STEP = FAN_STOPS[1].tx;
 
-    // Grow the cards to fill the space above the footer; everything on a card grows with it.
+    // Size the cards from the space above the footer; everything on a card grows with it.
     let cardZoom = 1;
     const spread = () => Math.min(1, Math.max(0.55, sc.clientWidth / (cardZoom * 800)));
     const dragStep = () => CARD_STEP * spread() * cardZoom;
     const fitCards = () => {
       const main = document.querySelector(".main");
       const base = window.innerWidth <= 700 ? 200 : 248;
-      const byWidth = sc.clientWidth * (window.innerWidth <= 700 ? 0.78 : 0.36) / base;
+      const byWidth = sc.clientWidth * (window.innerWidth <= 700 ? 0.66 : 0.27) / base;
       const tall = base * 316.88 / 277.508 * 1.14;   // card height, plus room for its tilt and shadow
       const byHeight = (main.clientHeight - 110) / tall;
-      cardZoom = Math.min(2, Math.max(1, Math.min(byWidth, byHeight)));
+      cardZoom = Math.min(1.4, Math.max(1, Math.min(byWidth, byHeight)));
       sc.style.setProperty("--card-zoom", cardZoom.toFixed(3));
       sc.style.height = `${Math.round(tall * cardZoom + 40)}px`;
     };
@@ -1172,7 +1172,7 @@
     let focusIndex = takardaIdx >= 0 ? takardaIdx : 0;
     let dragDx = 0;
     let isDragging = false;
-    let hovered = false;
+    let mouse = null;
     let autoTimer = null;
     let drag = null;
     let suppressClick = false;
@@ -1211,17 +1211,35 @@
       restartAuto();
     };
 
+    // Pause only while the mouse is on the front card, which is flipped for reading.
+    // Looked up each time, because cards also move under a mouse that is standing still.
+    const isReading = () => {
+      const under = mouse && document.elementFromPoint(mouse.x, mouse.y);
+      return !!under && under.closest(".p13") === cards[focusIndex];
+    };
+
     const restartAuto = () => {
       clearInterval(autoTimer);
       autoTimer = setInterval(() => {
         const home = document.getElementById("home-view");
-        if (hovered || isDragging || document.hidden || !home || home.classList.contains("hidden")) return;
+        if (isReading() || isDragging || document.hidden || !home || home.classList.contains("hidden")) return;
         setFocus(focusIndex + 1);
       }, 3800);
     };
 
-    sc.addEventListener("pointerenter", () => { hovered = true; });
-    sc.addEventListener("pointerleave", () => { hovered = false; restartAuto(); });
+    // Leaving the front card gives the next move a full wait.
+    const trackMouse = position => {
+      const wasReading = isReading();
+      mouse = position;
+      if (wasReading && !isReading()) restartAuto();
+    };
+    sc.addEventListener("pointermove", e => {
+      if (e.pointerType === "mouse") trackMouse({ x: e.clientX, y: e.clientY });
+    });
+    sc.addEventListener("pointerleave", () => trackMouse(null));
+
+    // Stop the browser picking up a card's picture, which would cancel the drag.
+    sc.addEventListener("dragstart", e => e.preventDefault());
 
     sc.addEventListener("pointerdown", e => {
       drag = { startX: e.clientX, startTime: Date.now(), moved: false };
